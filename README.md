@@ -1,5 +1,12 @@
 # Gridfall
 
+<p align="center">
+  <a href="https://img.shields.io/badge/HTML5-Static%20Site-E34F26"><img src="https://img.shields.io/badge/HTML5-Static%20Site-E34F26?logo=html5&logoColor=white" alt="HTML5"></a>
+  <a href="https://img.shields.io/badge/JavaScript-Native-F7DF1E"><img src="https://img.shields.io/badge/JavaScript-Native-F7DF1E?logo=javascript&logoColor=222" alt="JavaScript"></a>
+  <a href="https://img.shields.io/badge/PWA-Installable-5A0FC8"><img src="https://img.shields.io/badge/PWA-Installable-5A0FC8?logo=pwa&logoColor=white" alt="PWA"></a>
+  <a href="https://img.shields.io/badge/Multiplayer-Supabase%20Realtime-3FCF8E"><img src="https://img.shields.io/badge/Multiplayer-Supabase%20Realtime-3FCF8E?logo=supabase&logoColor=white" alt="Supabase Realtime"></a>
+</p>
+
 纯静态网页棋牌与休闲游戏合集，无需登录和下载，打开即可游玩。
 
 - 主站：https://play-gridfall.pages.dev/
