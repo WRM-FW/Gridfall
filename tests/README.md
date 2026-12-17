@@ -15,7 +15,7 @@ node online-extra.mjs      # 正式连珠/围棋/重连，5 项
 node online-swap.mjs       # 正式开局交换分支，4 项
 node online-colors.mjs     # 房主/客端申请换方与同意/拒绝，6 项
 node online-spectators.mjs # 黑白棋社观战席、乐观落子、关于模块，6 项
-node identity.mjs          # 三款联机游戏的玩家A-D身份标识静态检查，5 项
+node identity.mjs          # 四款联机游戏的玩家A-D身份标识静态检查，5 项
 node naming.mjs            # 网站/应用名称与页脚结构静态检查，4 项
 node identity-live.mjs     # 线上 UNO 三人房大厅/席位/状态身份，3 项（APP_URL 可覆盖）
 node home-test.mjs         # 首页、顶栏、封面、页脚、深链接与手机导航右侧对齐，17 项
@@ -35,6 +35,7 @@ node uno-hand.mjs          # UNO 手牌不透明度、可出牌上浮、他人�
 node uno-ui.mjs            # UNO「保留并过牌」文字居中、对局消息面板、事件即时显示与不遮挡玩家/手牌，6 项
 node hall-buttons.mjs      # 13 个游戏返回首页按钮（桌面 + 390px），26 项
 node wolf-sheep-rules.mjs  # 狼羊棋规则引擎（开局/隔空吃/胜负/AI），纯 Node 无需浏览器
+node wolf-sheep-online.mjs # 狼羊棋联机、身份标识、换方、认输、再来一局，8 项
 node go-bench.mjs --size=9 --low=4 --high=5 --games=20  # 围棋相邻档对抗
 node go-smoke.mjs          # 19 路五档 30 手冒烟与耗时
 ```

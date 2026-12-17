@@ -119,7 +119,7 @@ try {
     if (r.brand !== 'Gridfall') return 'brand ' + r.brand;
     if (!r.tag || !r.intro) return 'brand copy missing';
     if (JSON.stringify(r.nav.map(x => x.text)) !== JSON.stringify(['首页', '全部游戏', '玩法一览', '下一批游戏'])) return 'site nav ' + JSON.stringify(r.nav);
-    if (JSON.stringify(r.online.map(x => x.text)) !== JSON.stringify(['黑白棋社', '中国象棋', 'UNO'])) return 'online nav ' + JSON.stringify(r.online);
+    if (JSON.stringify(r.online.map(x => x.text)) !== JSON.stringify(['黑白棋社', '中国象棋', 'UNO', '狼羊棋'])) return 'online nav ' + JSON.stringify(r.online);
     if (r.external.length !== 2) return 'external ' + JSON.stringify(r.external);
     if (r.external[0].href !== 'https://poki.com/' || r.external[1].href !== 'https://www.4399.com/') return 'external hrefs ' + JSON.stringify(r.external);
     if (r.external.some(x => x.target !== '_blank' || !x.rel || x.rel.indexOf('noopener') < 0)) return 'external target ' + JSON.stringify(r.external);
@@ -149,10 +149,10 @@ try {
     const visible = () => b.evaluate(`[...document.querySelectorAll('.game-card')].filter(c=>c.style.display !== 'none').length`);
     await clickChip('online'); await sleep(200);
     let r = await visible();
-    if (r !== 3) return 'online filter ' + r;
+    if (r !== 4) return 'online filter ' + r;
     const onlineNames = await b.evaluate(`[...document.querySelectorAll('.game-card')].filter(c=>c.style.display !== 'none').map(c=>c.getAttribute('data-name'))`);
     if (!onlineNames.some(n => n.includes('UNO'))) return 'online filter missing UNO ' + JSON.stringify(onlineNames);
-    if (!onlineNames.some(n => n.includes('黑白棋社')) || !onlineNames.some(n => n.includes('中国象棋'))) return 'online filter missing board/xiangqi ' + JSON.stringify(onlineNames);
+    if (!onlineNames.some(n => n.includes('黑白棋社')) || !onlineNames.some(n => n.includes('中国象棋')) || !onlineNames.some(n => n.includes('狼羊棋'))) return 'online filter missing board/xiangqi/wolf ' + JSON.stringify(onlineNames);
     await clickChip('board'); await sleep(200);
     r = await visible();
     if (r !== 5) return 'board filter ' + r;
@@ -173,7 +173,7 @@ try {
     await b.evaluate(`(() => { const i=document.getElementById('gameSearch'); i.value='联机'; i.dispatchEvent(new Event('input')); })()`);
     await sleep(200);
     r = await visible();
-    if (r !== 3) return 'search online ' + r;
+    if (r !== 4) return 'search online ' + r;
     await b.evaluate(`(() => { const i=document.getElementById('gameSearch'); i.value=''; i.dispatchEvent(new Event('input')); })()`);
     return true;
   });

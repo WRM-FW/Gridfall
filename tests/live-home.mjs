@@ -54,7 +54,7 @@ try {
       const all = [...document.querySelectorAll('.chip')].find(c => c.dataset.filter === 'all');
       if (all) all.click();
       return {
-        ok: names.length === 3 && names.some(n => n.includes('UNO')) && names.some(n => n.includes('黑白棋社')) && names.some(n => n.includes('中国象棋')),
+        ok: names.length === 4 && names.some(n => n.includes('UNO')) && names.some(n => n.includes('黑白棋社')) && names.some(n => n.includes('中国象棋')) && names.some(n => n.includes('狼羊棋')),
         names
       };
     })()`);

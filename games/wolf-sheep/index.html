@@ -30,6 +30,9 @@ header p{color:#B9D8C4;font-size:11px;margin-top:3px;letter-spacing:.04em}
 .pt.capture::after{content:"";position:absolute;inset:0;border:4px solid #E0483E;border-radius:50%;background:rgba(224,72,62,.16);animation:pulse .8s ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.02)}}
 .pt:disabled{cursor:default}
+.points.flipped{transform:rotate(180deg)}
+.points.flipped .piece{transform:rotate(180deg)}
+.points.flipped .pt.sel .piece{transform:rotate(180deg) scale(1.12)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:560px}
 button.ctl,select{cursor:pointer;border:2px solid #000;box-shadow:3px 3px 0 #000;border-radius:10px;padding:9px 13px;font-weight:700;background:#63E63A;color:#0B1220;font-size:14px;font-family:inherit}
 button.ctl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
@@ -53,16 +56,31 @@ label.lab{font-size:12px;color:#B9D8C4}
 .diagram-cap{font-size:12px;color:#666;text-align:center;margin-bottom:8px}
 @media(max-height:700px){.tip{display:none}header p{display:none}}
 @media(max-width:560px){header{padding:2px 84px 0}header h1{font-size:23px}.card{min-width:82px;padding:5px 10px}}
-</style><style>
-.gf-hall{display:inline-flex;align-items:center;gap:4px;min-height:34px;text-decoration:none;font:700 13px/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;white-space:nowrap;transition:transform .15s ease,filter .15s ease;box-sizing:border-box;}
-.gf-hall:hover{filter:brightness(1.05);transform:translateY(-1px);}
-.gf-hall:active{transform:translateY(1px);}
-.gf-hall-fixed{position:fixed;right:16px;top:16px;z-index:2147483647;}
-.gf-hallbar{display:flex;justify-content:flex-end;align-items:center;}
-.hall-btn{text-decoration:none;}
-@media (max-width:560px){.gf-hall-fixed{right:8px;top:8px;padding:6px 9px;font-size:12px;min-height:30px;}}
-</style>
-<link rel="manifest" href="../../manifest.webmanifest" />
+
+.hidden{display:none !important}
+.gf-hall{display:inline-flex;align-items:center;gap:4px;min-height:34px;text-decoration:none;font:700 13px/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;white-space:nowrap;transition:transform .15s ease,filter .15s ease;box-sizing:border-box;position:fixed;right:16px;top:16px;z-index:2147483647;background:#63E63A;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #000;font-weight:800}
+.gf-hall:hover{filter:brightness(1.05);transform:translateY(-1px)}
+@media (max-width:560px){.gf-hall{right:8px;top:8px;padding:6px 9px;font-size:12px;min-height:30px}}
+.online-card{margin-top:12px;width:min(460px,92vw);background:#FFF9EA;color:#0B1220;border:2px solid #000;box-shadow:4px 4px 0 #000;border-radius:14px;padding:14px;text-align:left}
+.online-title{font-size:12px;font-weight:800;letter-spacing:.12em;color:#2E7D4F;margin-bottom:10px}
+.w-room-row{display:flex;gap:8px;margin-bottom:8px}
+.w-room-row .ctl{flex:0 0 auto}
+#wCode{flex:1;min-width:0;height:40px;border:2px solid #000;border-radius:10px;background:#fff;color:#0B1220;padding:0 10px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;outline:none;box-shadow:3px 3px 0 #000}
+#wCode:focus{border-color:#2E7D4F}
+#wCode::placeholder{letter-spacing:.02em;text-transform:none;color:#8A93A6;font-weight:400}
+.w-room-info{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px dashed #2E7D4F;border-radius:10px;margin-bottom:8px;font-size:12px;color:#444;flex-wrap:wrap}
+.w-room-info b{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.16em;color:#0B1220}
+.w-mini{margin-left:auto;background:#fff;border:2px solid #000;color:#0B1220;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:2px 2px 0 #000}
+.w-mini + .w-mini{margin-left:0}
+.w-status{font-size:15px;font-weight:800;margin-top:4px;line-height:1.5}
+.w-sub{font-size:12.5px;color:#555;line-height:1.6;margin-top:4px;min-height:18px}
+.w-meta{font-size:12.5px;color:#444;margin-top:8px}
+.w-meta b{color:#0B1220}
+.w-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.w-actions .ctl{flex:1 1 44%;font-size:13px;padding:8px 6px}
+.w-swap-row{display:flex;gap:8px;margin-top:8px}
+.w-swap-row .ctl{font-size:13px;padding:7px 14px}
+</style><link rel="manifest" href="../../manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png" />
 <style id="ios-safe-area">
 html.ios-standalone{--safe-top:env(safe-area-inset-top,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);}
@@ -77,7 +95,7 @@ html.ios-standalone .modal{padding-top:calc(28px + var(--safe-top));}
 html.ios-standalone body{padding-top:calc(12px + var(--safe-top));padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right));}</style>
 <script>(function(){try{var ua=navigator.userAgent||"";var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var standalone=navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);if(ios&&standalone)document.documentElement.classList.add("ios-standalone");}catch(e){}})();</script>
 <script src="../../pwa.js" defer></script></head><body>
-<a class="gf-hall gf-hall-fixed" href="../../index.html" title="返回 Gridfall 首页" style="background:#63E63A;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #000;font-weight:800;">← 首页</a>
+<a class="gf-hall" href="../../index.html" title="返回 Gridfall 首页">← 首页</a>
 <header><h1>狼羊棋</h1><p>WOLF &amp; SHEEP · 三狼十五羊 · 隔空吃</p></header>
 <div class="stats">
 <div class="card sheepcard"><small>剩余羊</small><b id="sheepLeft">15</b></div>
@@ -103,7 +121,7 @@ html.ios-standalone body{padding-top:calc(12px + var(--safe-top));padding-left:c
 </div></div>
 <div class="row">
 <label class="lab" for="mode">模式</label>
-<select id="mode"><option value="ai" selected>人机对战</option><option value="pvp">本地双人</option></select>
+<select id="mode"><option value="ai" selected>人机对战</option><option value="pvp">本地双人</option><option value="online">联机对战</option></select>
 <label class="lab" for="side">执子</label>
 <select id="side"><option value="wolf" selected>我执狼 · 先行</option><option value="sheep">我执羊 · 后行</option></select>
 <label class="lab" for="diff">难度</label>
@@ -113,6 +131,24 @@ html.ios-standalone body{padding-top:calc(12px + var(--safe-top));padding-left:c
 <button class="ctl" id="btnRestart" type="button">重开一局</button>
 <button class="ctl sec" id="btnUndo" type="button">悔棋</button>
 <button class="ctl ghost" id="btnRules" type="button">规则说明</button>
+</div>
+<div class="online-card hidden" id="onlineCard">
+<div class="online-title">联机房间</div>
+<div class="w-room-row"><button class="ctl" id="wCreate" type="button">创建房间</button></div>
+<div class="w-room-row">
+<input id="wCode" maxlength="6" placeholder="输入 6 位房间码" autocomplete="off" spellcheck="false">
+<button class="ctl" id="wJoin" type="button">加入</button>
+</div>
+<div class="w-room-info hidden" id="wRoomInfo"><span>房间码</span><b id="wRoomCode">------</b><button class="w-mini" id="wCopy" type="button">复制</button><button class="w-mini" id="wInvite" type="button">邀请链接</button></div>
+<div class="w-status" id="wStatus">未连接</div>
+<div class="w-sub" id="wSub">创建房间，或输入房间码加入。房主默认执狼先行。</div>
+<div class="w-meta">你执 <b id="wSide">—</b> · 身份 <b id="wIdentity">—</b></div>
+<div class="w-actions">
+<button class="ctl sec" id="wSwap" type="button" disabled>申请换方</button>
+<button class="ctl ghost" id="wResign" type="button" disabled>认输</button>
+<button class="ctl" id="wRematch" type="button" disabled>再来一局</button>
+<button class="ctl ghost" id="wLeave" type="button" disabled>离开</button>
+</div>
 </div>
 <p class="tip">狼隔一空点吃羊：同行或同列「狼—空点—羊」时，狼越过空点落到羊的位置吃掉它；相邻的羊吃不掉。羊剩不足 4 只狼胜，三只狼全被围到无路可走羊胜。</p>
 <div class="overlay" id="over"><div class="panel"><h2 id="overTitle">狼方获胜</h2><p class="center" id="overText"></p><div class="btns"><button class="ctl" id="btnAgain" type="button">再来一局</button><button class="ctl ghost" id="btnView" type="button">查看棋盘</button></div></div></div>
@@ -405,7 +441,7 @@ function loadSettings() {
   try {
     var s = JSON.parse(localStorage.getItem('gridfall-wolf-sheep') || 'null');
     if (!s) return;
-    if (s.mode === 'ai' || s.mode === 'pvp') el('mode').value = s.mode;
+    if (s.mode === 'ai' || s.mode === 'pvp' || s.mode === 'online') el('mode').value = s.mode;
     if (s.side === 'wolf' || s.side === 'sheep') el('side').value = s.side;
     if (s.diff === 'easy' || s.diff === 'normal' || s.diff === 'hard') el('diff').value = s.diff;
   } catch (e) {}
@@ -443,6 +479,9 @@ function start() {
   maybeAi();
 }
 
+function onlineBroadcast() {
+  if (mode() === 'online' && typeof WNET !== 'undefined' && WNET.role === 'host' && WNET.hasGame) wBroadcast();
+}
 function doMove(move) {
   var next = WOLF_SHEEP.applyMove(board, turn, move);
   if (!next) return false;
@@ -458,6 +497,7 @@ function doMove(move) {
     turn = nextTurn;
     finish(term.winner, term.reason);
     render();
+    onlineBroadcast();
     return true;
   }
   turn = nextTurn;
@@ -470,6 +510,7 @@ function doMove(move) {
     finish(null, '连续 160 步无人吃子');
   }
   render();
+  onlineBroadcast();
   maybeAi();
   return true;
 }
@@ -484,6 +525,9 @@ function finish(winner, reason) {
   if (winner === null) {
     title = '和棋';
     text = reason + '，本局判和。';
+  } else if (mode() === 'online' && typeof WNET !== 'undefined' && WNET.hasGame) {
+    title = winner === wMySide() ? '你赢了！' : '对方赢了';
+    text = sideName(winner) + '获胜：' + reason + '。';
   } else if (mode() === 'ai') {
     title = winner === humanSide() ? '你赢了！' : 'AI 赢了';
     text = sideName(winner) + '获胜：' + reason + '。';
@@ -509,10 +553,11 @@ function maybeAi() {
 
 function onPoint(idx) {
   if (gameOver || isAiTurn()) return;
+  if (mode() === 'online' && (typeof WNET === 'undefined' || !wMyTurn())) return;
   var piece = turn === 'wolf' ? WOLF_SHEEP.WOLF : WOLF_SHEEP.SHEEP;
   if (selected >= 0) {
     var moves = WOLF_SHEEP.legalMoves(board, turn).filter(function (m) { return m.from === selected && m.to === idx; });
-    if (moves.length) { doMove(moves[0]); return; }
+    if (moves.length) { if (mode() === 'online') wUserTryMove(moves[0]); else doMove(moves[0]); return; }
   }
   if (board[idx] === piece) {
     selected = selected === idx ? -1 : idx;
@@ -524,6 +569,7 @@ function onPoint(idx) {
 }
 
 function undo() {
+  if (mode() === 'online') return;
   if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
   if (!moveHistory.length) return;
   el('over').classList.remove('show');
@@ -555,6 +601,10 @@ function turnText() {
     return sideName(result.winner) + '获胜 · ' + result.reason;
   }
   var mark = turn === 'wolf' ? '<span class="mw">狼方</span>' : '<span class="ms">羊方</span>';
+  if (mode() === 'online') {
+    if (typeof WNET === 'undefined' || !WNET.hasGame) return '联机模式 · 创建房间或输入房间码加入';
+    return '轮到 ' + mark + '（' + (turn === wMySide() ? '你' : '对方') + '）行动';
+  }
   if (mode() === 'ai') return '轮到 ' + mark + '（' + (turn === humanSide() ? '你' : 'AI') + '）行动';
   return '轮到 ' + mark + '行动';
 }
@@ -581,14 +631,17 @@ function render() {
     var r = Math.floor(idx / 5) + 1, c = idx % 5 + 1;
     b.setAttribute('aria-label', '第' + r + '行第' + c + '列' + (v === WOLF_SHEEP.WOLF ? '，狼' : v === WOLF_SHEEP.SHEEP ? '，羊' : '，空点')
       + (captureTargets[idx] ? '，可隔空吃' : moveTargets[idx] ? '，可移动到这里' : ''));
-    b.disabled = gameOver || isAiTurn();
+    b.disabled = gameOver || isAiTurn() || (mode() === 'online' && (typeof WNET === 'undefined' || !wMyTurn()));
   }
   var sheep = WOLF_SHEEP.countSheep(board);
   el('sheepLeft').textContent = sheep;
   el('sheepEaten').textContent = 15 - sheep;
   el('roundNo').textContent = Math.floor(plyCount / 2) + 1;
   el('turn').innerHTML = turnText();
-  el('btnUndo').disabled = moveHistory.length === 0;
+  el('btnUndo').disabled = moveHistory.length === 0 || mode() === 'online';
+  pointsEl.classList.toggle('flipped',
+    (mode() === 'ai' && humanSide() === 'sheep') ||
+    (mode() === 'online' && typeof WNET !== 'undefined' && WNET.hasGame && wMySide() === 'sheep'));
   el('side').disabled = mode() !== 'ai';
   el('diff').disabled = mode() !== 'ai';
 }
@@ -603,4 +656,458 @@ el('rules').addEventListener('click', function (e) { if (e.target === el('rules'
 ['mode', 'side', 'diff'].forEach(function (id) { el(id).addEventListener('change', start); });
 loadSettings();
 start();
-</script></body></html>
+</script><script>
+/* 狼羊棋联机：Supabase Realtime Broadcast + Presence，房主权威（与黑白棋社/象棋同一原理） */
+"use strict";
+
+var WNET = {
+  inited: false, loading: null,
+  client: null, channel: null, code: "", role: "", clientId: "",
+  connected: false, hostPresent: false, guestPresent: false,
+  hostSide: "wolf", seq: 0, lastSeq: -1, hasGame: false,
+  swapRequest: null, rematch: { host: false, guest: false },
+  busy: false, opponentGone: false, lastSeen: 0, hbTimer: null
+};
+
+var W_HOST_LABEL = "房主（玩家A）";
+var W_GUEST_LABEL = "玩家B";
+
+function wId() {
+  try {
+    var k = "gridfall_ws_cid", v = sessionStorage.getItem(k);
+    if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("w" + Math.random().toString(36).slice(2)); sessionStorage.setItem(k, v); }
+    return v;
+  } catch (e) { return "w" + Math.random().toString(36).slice(2); }
+}
+function wCode() {
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+  for (var i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function wSideOf(side) { return side === "host" ? WNET.hostSide : (WNET.hostSide === "wolf" ? "sheep" : "wolf"); }
+function wMySide() { return wSideOf(WNET.role); }
+function wMyTurn() {
+  return mode() === "online" && WNET.hasGame && WNET.connected &&
+    !gameOver && !WNET.busy && !WNET.opponentGone && turn === wMySide();
+}
+function wCanSwap() {
+  return WNET.hasGame && WNET.connected && !gameOver && plyCount === 0 && !WNET.swapRequest;
+}
+function wLoadScript(src) {
+  return new Promise(function (res, rej) {
+    var s = document.createElement("script");
+    s.src = src; s.async = true; s.setAttribute("data-online", "1");
+    s.onload = function () { res(); }; s.onerror = function () { rej(new Error("无法加载 " + src)); };
+    document.head.appendChild(s);
+  });
+}
+function wEnsureLibs() {
+  if (window.supabase && window.GRIDFALL_SUPABASE) return Promise.resolve();
+  if (WNET.loading) return WNET.loading;
+  WNET.loading = Promise.resolve().then(function () {
+    if (!window.GRIDFALL_SUPABASE) return wLoadScript("../../shared/supabase-config.js");
+  }).then(function () {
+    if (!window.supabase) return wLoadScript("../../shared/supabase.js");
+  }).catch(function (err) { WNET.loading = null; throw err; });
+  return WNET.loading;
+}
+
+function wSendIntent(type, data) {
+  if (!WNET.channel) return;
+  var payload = { from: WNET.clientId, fromSide: WNET.role, type: type };
+  if (data) Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+  WNET.channel.send({ type: "broadcast", event: "intent", payload: payload });
+}
+function wBroadcast() {
+  if (!WNET.channel || WNET.role !== "host" || !WNET.hasGame) return;
+  WNET.seq++;
+  WNET.channel.send({ type: "broadcast", event: "state", payload: {
+    fromSide: "host", from: WNET.clientId, seq: WNET.seq,
+    board: board.slice(), turn: turn, plyCount: plyCount, noCapturePlies: noCapturePlies,
+    lastMove: lastMove, over: gameOver, result: result,
+    hostSide: WNET.hostSide, swapRequest: WNET.swapRequest, rematch: WNET.rematch
+  }});
+  wRender();
+}
+function wBroadcastBye() {
+  if (WNET.channel) WNET.channel.send({ type: "broadcast", event: "bye", payload: { from: WNET.clientId, fromSide: WNET.role } });
+}
+
+function wConnect() {
+  WNET.seq = 0; WNET.lastSeq = -1; WNET.hasGame = false;
+  WNET.swapRequest = null; WNET.rematch = { host: false, guest: false }; WNET.busy = false;
+  WNET.opponentGone = false; WNET.hostPresent = false; WNET.guestPresent = false;
+  var client = supabase.createClient(window.GRIDFALL_SUPABASE.url, window.GRIDFALL_SUPABASE.key, {
+    realtime: { params: { eventsPerSecond: 20 } }
+  });
+  WNET.client = client;
+  var ch = client.channel("gridfall-ws-room-" + WNET.code, {
+    config: { broadcast: { self: false, ack: true }, presence: { key: WNET.clientId } }
+  });
+  WNET.channel = ch;
+  ch.on("broadcast", { event: "intent" }, function (p) { if (WNET.role === "host") wHostIntent(p.payload); });
+  ch.on("broadcast", { event: "state" }, function (p) { if (WNET.role === "guest") wGuestState(p.payload); });
+  ch.on("broadcast", { event: "bye" }, function (p) {
+    if (p && p.payload && p.payload.from !== WNET.clientId) wOpponentGone();
+  });
+  ch.on("broadcast", { event: "ping" }, function () {
+    WNET.lastSeen = Date.now();
+    if (WNET.role === "guest" && WNET.channel) WNET.channel.send({ type: "broadcast", event: "pong", payload: { from: WNET.clientId } });
+  });
+  ch.on("broadcast", { event: "pong" }, function () { WNET.lastSeen = Date.now(); });
+  ch.on("presence", { event: "sync" }, wSyncPresence);
+  ch.on("presence", { event: "join" }, wSyncPresence);
+  ch.on("presence", { event: "leave" }, wSyncPresence);
+  wRender();
+  ch.subscribe(function (status) {
+    if (status === "SUBSCRIBED") {
+      WNET.connected = true;
+      ch.track({ role: WNET.role, clientId: WNET.clientId, at: Date.now() });
+      WNET.lastSeen = Date.now();
+      if (WNET.hbTimer) clearInterval(WNET.hbTimer);
+      WNET.hbTimer = setInterval(wHeartbeat, 5000);
+      if (WNET.role === "guest") wSendIntent("hello");
+      else wSyncPresence();
+      wRender();
+    } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+      WNET.connected = false;
+      wRender();
+    }
+  });
+}
+function wHeartbeat() {
+  if (!WNET.connected || !WNET.hasGame) return;
+  var now = Date.now();
+  if (WNET.role === "host" && WNET.channel && WNET.guestPresent) {
+    WNET.channel.send({ type: "broadcast", event: "ping", payload: { from: WNET.clientId, at: now } });
+  }
+  if (!WNET.opponentGone && now - WNET.lastSeen > 18000) wOpponentGone();
+}
+function wOpponentGone() {
+  WNET.opponentGone = true;
+  render();
+  wRender();
+}
+function wSyncPresence() {
+  if (!WNET.channel) return;
+  var ps = WNET.channel.presenceState(), hosts = [], guests = [];
+  Object.keys(ps).forEach(function (k) {
+    ps[k].forEach(function (m) {
+      if (!m || m.clientId === WNET.clientId) return;
+      if (m.role === "host") hosts.push(m);
+      if (m.role === "guest") guests.push(m);
+    });
+  });
+  WNET.hostPresent = (WNET.role === "host") || hosts.length > 0;
+  WNET.guestPresent = (WNET.role === "guest") || guests.length > 0;
+  if ((WNET.role === "host" && guests.length) || (WNET.role === "guest" && hosts.length)) {
+    WNET.opponentGone = false;
+    WNET.lastSeen = Date.now();
+  }
+  if (WNET.role === "guest") {
+    if (hosts.length) { if (!WNET.hasGame) wSendIntent("sync"); }
+    else if (WNET.hasGame) wOpponentGone();
+  } else {
+    if (guests.length) {
+      if (!WNET.hasGame) wHostStart();
+      else wBroadcast();
+    }
+  }
+  wRender();
+}
+function wHostStart() {
+  if (WNET.role !== "host") return;
+  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+  board = WOLF_SHEEP.initialBoard();
+  turn = "wolf";
+  selected = -1;
+  gameOver = false;
+  result = null;
+  moveHistory = [];
+  posCounts = new Map();
+  posCounts.set(WOLF_SHEEP.positionKey(board, turn), 1);
+  noCapturePlies = 0;
+  plyCount = 0;
+  lastMove = null;
+  WNET.hasGame = true;
+  WNET.swapRequest = null;
+  WNET.rematch = { host: false, guest: false };
+  WNET.busy = false;
+  el("over").classList.remove("show");
+  render();
+  wBroadcast();
+}
+function wGuestState(p) {
+  if (!p || p.fromSide !== "host" || typeof p.seq !== "number") return;
+  if (p.seq <= WNET.lastSeq) return;
+  var wasOver = gameOver;
+  WNET.lastSeq = p.seq;
+  WNET.hasGame = true;
+  WNET.hostSide = p.hostSide;
+  WNET.swapRequest = p.swapRequest || null;
+  WNET.rematch = p.rematch || { host: false, guest: false };
+  WNET.busy = false;
+  board = p.board.slice();
+  turn = p.turn;
+  plyCount = p.plyCount;
+  noCapturePlies = p.noCapturePlies;
+  lastMove = p.lastMove;
+  selected = -1;
+  moveHistory = [];
+  if (p.over && !wasOver && p.result) {
+    finish(p.result.winner, p.result.reason);
+  } else {
+    gameOver = !!p.over;
+    result = p.result || null;
+    if (!gameOver) el("over").classList.remove("show");
+  }
+  render();
+  wRender();
+}
+function wHostIntent(p) {
+  if (!p || p.fromSide !== "guest") return;
+  WNET.lastSeen = Date.now();
+  switch (p.type) {
+    case "hello": case "sync": if (WNET.hasGame) wBroadcast(); break;
+    case "move": wHostMove("guest", p.move); break;
+    case "resign": wHostResign("guest"); break;
+    case "rematch": wHostRematch("guest"); break;
+    case "swapReq": wHostRequestSwap("guest"); break;
+    case "swapResp": wHostRespondSwap("guest", !!p.accept); break;
+  }
+}
+function wHostMove(side, move) {
+  if (!WNET.hasGame || gameOver) return false;
+  if (turn !== wSideOf(side)) return false;
+  if (!WOLF_SHEEP.isLegal(board, turn, move)) return false;
+  doMove({ from: move.from, to: move.to, capture: !!move.capture });
+  return true;
+}
+function wHostResign(side) {
+  if (!WNET.hasGame || gameOver) return;
+  var loser = wSideOf(side);
+  var winner = loser === "wolf" ? "sheep" : "wolf";
+  finish(winner, (side === "host" ? W_HOST_LABEL : W_GUEST_LABEL) + "认输");
+  render();
+  wBroadcast();
+}
+function wHostRematch(side) {
+  if (!WNET.hasGame || !gameOver) return;
+  WNET.rematch[side] = true;
+  if (WNET.rematch.host && WNET.rematch.guest) { wHostStart(); return; }
+  wBroadcast();
+}
+function wHostRequestSwap(side) {
+  if (!wCanSwap()) return;
+  WNET.swapRequest = { from: side };
+  wBroadcast();
+}
+function wHostRespondSwap(side, accept) {
+  if (!WNET.swapRequest || WNET.swapRequest.from === side) return;
+  WNET.swapRequest = null;
+  if (accept) {
+    WNET.hostSide = WNET.hostSide === "wolf" ? "sheep" : "wolf";
+    wHostStart();
+  } else {
+    wBroadcast();
+  }
+}
+
+/* ---------- 本端操作 ---------- */
+function wUserTryMove(move) {
+  if (!wMyTurn()) return;
+  if (WNET.role === "host") { wHostMove("host", move); return; }
+  wSendIntent("move", { move: move });
+  selected = -1;
+  WNET.busy = true;
+  render();
+  wRender();
+  setTimeout(function () { if (WNET.busy) { WNET.busy = false; render(); wRender(); } }, 4000);
+}
+function wUserSwapRequest() {
+  if (!wCanSwap()) return;
+  if (WNET.role === "host") wHostRequestSwap("host");
+  else { wSendIntent("swapReq"); WNET.busy = true; wRender(); }
+}
+function wUserSwapResponse(accept) {
+  if (!WNET.swapRequest || WNET.swapRequest.from === WNET.role) return;
+  if (WNET.role === "host") wHostRespondSwap("host", !!accept);
+  else { wSendIntent("swapResp", { accept: !!accept }); WNET.busy = true; wRender(); }
+}
+function wUserResign() {
+  if (!WNET.hasGame || gameOver) return;
+  if (WNET.role === "host") wHostResign("host");
+  else wSendIntent("resign");
+}
+function wUserRematch() {
+  if (!WNET.hasGame || !gameOver) return;
+  if (WNET.role === "host") wHostRematch("host");
+  else { wSendIntent("rematch"); WNET.busy = true; wRender(); }
+}
+function wCopyText(text, btn) {
+  function done() {
+    if (!btn) return;
+    var old = btn.textContent;
+    btn.textContent = "已复制";
+    setTimeout(function () { btn.textContent = old; }, 1200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () {});
+  }
+}
+
+function wCreateRoom() {
+  if (WNET.connected) return;
+  wEnsureLibs().then(function () {
+    WNET.role = "host"; WNET.code = wCode(); WNET.clientId = WNET.clientId || wId(); WNET.hostSide = "wolf";
+    wConnect();
+  }).catch(function () { el("wStatus").textContent = "联机组件加载失败（需要网络）"; });
+}
+function wJoinRoom(codeOverride) {
+  if (WNET.connected) return;
+  var code = (codeOverride || el("wCode").value || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{4,8}$/.test(code)) { el("wStatus").textContent = "请输入 4-8 位房间码"; return; }
+  wEnsureLibs().then(function () {
+    WNET.role = "guest"; WNET.code = code; WNET.clientId = WNET.clientId || wId();
+    wConnect();
+  }).catch(function () { el("wStatus").textContent = "联机组件加载失败（需要网络）"; });
+}
+function wLeaveRoom() {
+  if (WNET.hbTimer) { clearInterval(WNET.hbTimer); WNET.hbTimer = null; }
+  wBroadcastBye();
+  var ch = WNET.channel, cl = WNET.client;
+  setTimeout(function () {
+    if (ch) { try { ch.unsubscribe(); } catch (e) {} }
+    if (cl) { try { cl.removeAllChannels(); } catch (e) {} }
+  }, 300);
+  WNET.channel = null; WNET.client = null; WNET.connected = false; WNET.hasGame = false;
+  WNET.code = ""; WNET.role = ""; WNET.busy = false; WNET.opponentGone = false;
+  WNET.swapRequest = null; WNET.rematch = { host: false, guest: false };
+  render();
+  wRender();
+}
+
+/* ---------- 渲染 ---------- */
+function wRender() {
+  var card = el("onlineCard");
+  if (!card) return;
+  var isOnline = mode() === "online";
+  card.classList.toggle("hidden", !isOnline);
+  if (!isOnline) { el("btnRestart").disabled = false; return; }
+  el("btnRestart").disabled = !(WNET.hasGame && gameOver);
+  var st = el("wStatus"), sub = el("wSub");
+  if (!WNET.connected) {
+    st.textContent = "未连接";
+    sub.textContent = "创建房间，或输入房间码加入。房主默认执狼先行。";
+  } else if (!WNET.hasGame) {
+    st.textContent = WNET.role === "host" ? "等待" + W_GUEST_LABEL + "加入…" : "已加入，等待" + W_HOST_LABEL + "开局…";
+    sub.textContent = WNET.role === "host" ? "把房间码或邀请链接发给" + W_GUEST_LABEL + "。" : "";
+  } else if (gameOver) {
+    st.textContent = "对局结束 · " + (result && result.winner ? sideName(result.winner) + "获胜" : "和棋");
+    sub.textContent = result ? result.reason : "";
+  } else {
+    st.textContent = wMyTurn() ? "轮到你行动" : "等待" + (WNET.role === "host" ? W_GUEST_LABEL : W_HOST_LABEL) + "行动";
+    sub.textContent = "你执" + (wMySide() === "wolf" ? "狼" : "羊") + " · " + sideName(turn) + "行动" + (WNET.busy ? " · 已发送，等待确认…" : "");
+  }
+  el("wSide").textContent = WNET.hasGame ? (wMySide() === "wolf" ? "狼方" : "羊方") : "—";
+  el("wIdentity").textContent = WNET.connected ? (WNET.role === "host" ? W_HOST_LABEL : W_GUEST_LABEL) : "—";
+  if (WNET.opponentGone && WNET.connected) {
+    var og = document.createElement("div");
+    og.style.marginTop = "6px";
+    og.textContent = WNET.role === "guest" ? W_HOST_LABEL + "已离开，房间关闭。" : W_GUEST_LABEL + "已离开，等待重连…";
+    sub.appendChild(og);
+  }
+  if (WNET.hasGame && WNET.swapRequest) {
+    var sr = WNET.swapRequest;
+    var wrap = document.createElement("div");
+    wrap.style.marginTop = "6px";
+    if (sr.from === WNET.role) {
+      wrap.textContent = "已申请换方，等待" + (WNET.role === "host" ? W_GUEST_LABEL : W_HOST_LABEL) + "回应…";
+      sub.appendChild(wrap);
+    } else {
+      wrap.textContent = (sr.from === "host" ? W_HOST_LABEL : W_GUEST_LABEL) + "申请换方";
+      var row = document.createElement("div");
+      row.className = "w-swap-row";
+      var y = document.createElement("button");
+      y.type = "button"; y.className = "ctl"; y.textContent = "同意换方";
+      y.onclick = function () { wUserSwapResponse(true); };
+      var n = document.createElement("button");
+      n.type = "button"; n.className = "ctl ghost"; n.textContent = "拒绝";
+      n.onclick = function () { wUserSwapResponse(false); };
+      row.appendChild(y); row.appendChild(n);
+      wrap.appendChild(row);
+      sub.appendChild(wrap);
+    }
+  } else if (WNET.hasGame && gameOver) {
+    var tip = document.createElement("div");
+    tip.style.marginTop = "6px";
+    tip.textContent = "再来一局：" + (WNET.rematch.host ? W_HOST_LABEL + "已准备" : W_HOST_LABEL + "未准备") +
+      " · " + (WNET.rematch.guest ? W_GUEST_LABEL + "已准备" : W_GUEST_LABEL + "未准备");
+    sub.appendChild(tip);
+  }
+  el("wCreate").disabled = WNET.connected;
+  el("wJoin").disabled = WNET.connected;
+  el("wLeave").disabled = !WNET.connected;
+  el("wResign").disabled = !(WNET.hasGame && !gameOver);
+  el("wRematch").disabled = !(WNET.hasGame && gameOver);
+  var sw = el("wSwap");
+  sw.classList.toggle("hidden", !(WNET.hasGame && !gameOver));
+  sw.disabled = !(WNET.hasGame && wCanSwap());
+  sw.textContent = (WNET.swapRequest && WNET.swapRequest.from === WNET.role) ? "已申请换方" : "申请换方";
+  el("wRoomInfo").classList.toggle("hidden", !(WNET.connected && WNET.code));
+  if (WNET.code) el("wRoomCode").textContent = WNET.code;
+}
+
+/* ---------- 初始化 ---------- */
+function wRebind(id, fn) {
+  var old = el(id);
+  if (!old) return;
+  var n = old.cloneNode(true);
+  old.parentNode.replaceChild(n, old);
+  n.addEventListener("click", fn);
+}
+function wInit() {
+  if (WNET.inited) return;
+  WNET.inited = true;
+  WNET.clientId = wId();
+  el("wCreate").addEventListener("click", wCreateRoom);
+  el("wJoin").addEventListener("click", function () { wJoinRoom(); });
+  el("wLeave").addEventListener("click", wLeaveRoom);
+  el("wResign").addEventListener("click", wUserResign);
+  el("wRematch").addEventListener("click", wUserRematch);
+  el("wSwap").addEventListener("click", wUserSwapRequest);
+  el("wCopy").addEventListener("click", function () { wCopyText(WNET.code, el("wCopy")); });
+  el("wInvite").addEventListener("click", function () {
+    var url = location.origin + location.pathname + "?room=" + WNET.code;
+    wCopyText(url, el("wInvite"));
+  });
+  var input = el("wCode");
+  input.addEventListener("input", function () { input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") wJoinRoom(); });
+  el("mode").addEventListener("change", function () {
+    if (mode() !== "online" && WNET.connected) wLeaveRoom();
+    wRender();
+  });
+  wRebind("btnRestart", function () { if (mode() === "online") wUserRematch(); else start(); });
+  wRebind("btnAgain", function () { if (mode() === "online") { el("over").classList.remove("show"); wUserRematch(); } else start(); });
+  window.addEventListener("pagehide", wBroadcastBye);
+  window.addEventListener("beforeunload", wBroadcastBye);
+  /* 邀请链接 ?room=CODE：切到联机并直接加入 */
+  try {
+    var q = new URLSearchParams(location.search);
+    var room = (q.get("room") || "").trim().toUpperCase();
+    if (/^[A-Z0-9]{4,8}$/.test(room)) {
+      el("mode").value = "online";
+      start();
+      el("wCode").value = room;
+      wRender();
+      wJoinRoom(room);
+      return;
+    }
+  } catch (e) {}
+  wRender();
+}
+wInit();
+
+</script>
+</body></html>

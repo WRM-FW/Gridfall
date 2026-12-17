@@ -423,17 +423,17 @@ const cardUno = `        <article class="game-card" data-status="live" data-cat=
             </div>
           </div>
         </article>`;
-const cardWolf = `        <article class="game-card" data-status="live" data-cat="board" data-name="狼羊棋 狼吃羊 三狼十五羊 棋类 wolf sheep">
+const cardWolf = `        <article class="game-card" data-status="live" data-cat="board online" data-name="狼羊棋 狼吃羊 三狼十五羊 棋类 联机 wolf sheep">
           <div class="game-visual gv-cover">
             <img class="gv-cover-img" src="./assets/covers/wolf-sheep.svg" alt="狼羊棋游戏封面" width="1200" height="600" decoding="async">
             <span class="gv-badge">已上线</span>
           </div>
           <div class="game-body">
             <h3>狼羊棋<span class="en">WOLF &amp; SHEEP</span></h3>
-            <p>5×5 棋盘三狼对十五羊：狼隔一空点吃羊，羊结伴围堵三只狼；人机三档可选执狼或执羊，也可本地双人。</p>
-            <div class="tags"><span>人机 / 双人</span><span>三档难度</span><span>民间棋戏</span></div>
+            <p>5×5 棋盘三狼对十五羊：狼隔一空点吃羊，羊结伴围堵三只狼；人机三档、本地双人，也可开房联机。</p>
+            <div class="tags"><span>人机 / 双人</span><span>联机开房</span><span>民间棋戏</span></div>
             <div class="game-foot">
-              <span class="meta">入口 /wolf-sheep · 本地对弈</span>
+              <span class="meta">入口 /wolf-sheep · 人机三档</span>
               <a class="play-link" href="./wolf-sheep" data-local="./games/wolf-sheep/index.html">进入对弈 →</a>
             </div>
           </div>
@@ -589,13 +589,13 @@ setCover('更多游戏 新游戏 点单 社区共建', 'next-game', '下一款�
 must('<title>Gridfall 游戏大厅 · 黑白棋社</title>',
 '<title>Gridfall</title>');
 must('<meta name="description" content="Gridfall 游戏大厅：黑白棋社收录五子棋、国际连珠、围棋，支持单机、双人与联机开房；打开即玩，更多游戏持续上新。" />',
-'<meta name="description" content="Gridfall：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷等 13 个入口；棋社、中国象棋与 UNO 支持联机开房，免下载、免注册。" />');
+'<meta name="description" content="Gridfall：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷等 13 个入口；棋社、中国象棋、UNO 与狼羊棋支持联机开房，免下载、免注册。" />');
 
 /* 首屏 */
 must('名字叫 Gridfall，装的却不只是棋盘。黑白棋社、中国象棋、跳棋、军棋、2048、扫雷都已经入驻；黑白棋社与中国象棋还能开房联机，卡牌与其他游戏也会陆续搬进来——不用下载、不用注册，点开任意一局就开玩。',
-'名字叫 Gridfall，装的却不只是棋盘。十三个入口、十五种玩法：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋。棋社、中国象棋与 UNO 可以开房联机，其余随时坐下就玩——不用下载、不用注册。');
+'名字叫 Gridfall，装的却不只是棋盘。十三个入口、十五种玩法：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋。棋社、中国象棋、UNO 与狼羊棋可以开房联机，其余随时坐下就玩——不用下载、不用注册。');
 must('六款游戏已就绪 · 联机房间已开放 · 卡牌与其他新游戏在路上 · <b>5 档难度</b>任选 · 打开即玩',
-'13 个入口 · 15 种玩法 · 3 款支持联机 · 全部免费、免注册');
+'13 个入口 · 15 种玩法 · 4 款支持联机 · 全部免费、免注册');
 must(`<div><label>平台 PLATFORM</label><strong>网页 · <em>免下载</em></strong></div>
             <div><label>费用 PRICE</label><strong>免费</strong></div>
             <div><label>对战 MODES</label><strong>单机 / 双人 / 联机</strong></div>
@@ -603,9 +603,9 @@ must(`<div><label>平台 PLATFORM</label><strong>网页 · <em>免下载</em></s
 `<div><label>平台 PLATFORM</label><strong>网页 · <em>免下载</em></strong></div>
             <div><label>费用 PRICE</label><strong>免费 · <em>免注册</em></strong></div>
             <div><label>内容 CONTENT</label><strong>13 个入口 · <em>15 种玩法</em></strong></div>
-            <div><label>联机 ONLINE</label><strong>3 款联机</strong></div>`);
+            <div><label>联机 ONLINE</label><strong>4 款联机</strong></div>`);
 must('黑白棋社里有禁手判定、棋谱回放、联机房间与计时对局；新游戏的桌子还在往里搬，进门右转。',
-'黑白棋社有禁手判定、26 种连珠开局、棋谱回放和联机房间；中国象棋与 UNO 也能开房。跳棋、军棋、2048、扫雷坐下就能玩。');
+'黑白棋社有禁手判定、26 种连珠开局、棋谱回放和联机房间；中国象棋、UNO 与狼羊棋也能开房。跳棋、军棋、2048、扫雷坐下就能玩。');
 
 /* 滚动条：去掉已经上线的“筹备中”，换成真实功能 */
 must('<span>五子棋 <i>●</i></span><span>连珠 RENJU <i>●</i></span><span>围棋 <i>●</i></span><span>9 / 13 / 19 路 <i>●</i></span><span>五档难度 <i>●</i></span><span>黑白棋社 <i>●</i></span><span>中国象棋 <i>●</i></span><span>跳棋 <i>●</i></span><span>军棋 <i>●</i></span><span>2048 <i>●</i></span><span>扫雷 <i>●</i></span><span>联机开房 <i>●</i></span><span>Supabase 实时同步 <i>●</i></span><span>棋谱回放 <i>●</i></span><span>双人对弈 <i>●</i></span><span>2048 筹备中 <i>●</i></span><span>扫雷 筹备中 <i>●</i></span><span>卡牌 筹备中 <i>●</i></span><span>新游戏持续上新 <i>●</i></span>',
@@ -615,7 +615,7 @@ must('<span>五子棋 <i>●</i></span><span>连珠 RENJU <i>●</i></span><span
 must('<div class="chips" role="group" aria-label="按状态筛选游戏">',
 '<div class="chips" role="group" aria-label="按类型筛选游戏">');
 must('「黑白棋社」把五子棋、连珠、围棋收进同一个入口；中国象棋、跳棋、军棋、2048、扫雷也都已进场。下面还留着规划中的位置——卡牌与其他游戏上线后，会直接摆进这张货架。',
-'十三个入口已经开桌：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋。棋社、中国象棋与 UNO 支持开房联机；下面可以按「可联机 / 棋类 / 益智 / 街机 / 牌类」筛选。');
+'十三个入口已经开桌：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋。棋社、中国象棋、UNO 与狼羊棋支持开房联机；下面可以按「可联机 / 棋类 / 益智 / 街机 / 牌类」筛选。');
 must(`<button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
           <button class="chip" type="button" data-filter="live" aria-pressed="false">已上线</button>
           <button class="chip" type="button" data-filter="soon" aria-pressed="false">即将推出</button>`,
@@ -670,10 +670,10 @@ var FEATURES = `  <!-- FEATURES / CONTENTS -->
       <div class="contents">
         <div class="contents-head"><b>玩法一览 Contents</b><span>ALL FEATURES · FREE TO PLAY</span></div>
         <div class="contents-grid">
-          <div class="feat"><h4>联机开房 <span class="arr">→</span></h4><p>黑白棋社生成 6 位房间码，中国象棋同理；房主先行，未轮到的一方不能落子。</p></div>
+          <div class="feat"><h4>联机开房 <span class="arr">→</span></h4><p>黑白棋社生成 6 位房间码，中国象棋、狼羊棋同理；房主先行，未轮到的一方不能落子。</p></div>
           <div class="feat"><h4>完整棋规 <span class="arr">→</span></h4><p>连珠禁手与 26 种正式开局、围棋提子与劫争、象棋将死困毙，都在本地判定。</p></div>
-          <div class="feat"><h4>三种下法 <span class="arr">→</span></h4><p>棋社与象棋有人机、同屏双人、联机开房；跳棋、军棋、狼羊棋为人机或同屏双人。</p></div>
-          <div class="feat"><h4>换方申请 <span class="arr">→</span></h4><p>联机房主默认执黑（象棋执红）；开局前可申请换方，由对方同意或拒绝。</p></div>
+          <div class="feat"><h4>三种下法 <span class="arr">→</span></h4><p>棋社、象棋与狼羊棋有人机、同屏双人、联机开房；跳棋、军棋为人机或同屏双人。</p></div>
+          <div class="feat"><h4>换方申请 <span class="arr">→</span></h4><p>联机房主默认执黑（象棋执红、狼羊棋执狼）；开局前可申请换方，由对方同意或拒绝。</p></div>
           <div class="feat"><h4>棋谱回放 <span class="arr">→</span></h4><p>五子棋 / 连珠全程留谱，赛后逐步回放；悔棋、认输、再来一局都在侧栏。</p></div>
           <div class="feat"><h4>计时对局 <span class="arr">→</span></h4><p>五子棋 / 连珠与围棋分别记录黑方、白方用时，换手时自动切换。</p></div>
           <div class="feat"><h4>分档 AI <span class="arr">→</span></h4><p>黑白棋社五档，象棋、跳棋与狼羊棋三档；军棋电脑执蓝，不设难度档。</p></div>
@@ -688,7 +688,7 @@ var FEATURES = `  <!-- FEATURES / CONTENTS -->
           <div class="feat"><h4>井字棋 <span class="arr">→</span></h4><p>3×3 棋盘，X 先手；人机三档（困难 minimax 不败）或本地双人。</p></div>
           <div class="feat"><h4>跳一跳 <span class="arr">→</span></h4><p>3D 等距跳跃，蓄力落点、连击与风力挑战；三种模式、4 套材质主题。</p></div>
           <div class="feat"><h4>UNO 联机 <span class="arr">→</span></h4><p>3 人 / 4 人房，房主权威同步；标准 108 张牌，人机或联机都能开局。</p></div>
-          <div class="feat"><h4>狼羊棋 <span class="arr">→</span></h4><p>三狼十五羊，狼隔一空点吃羊、羊围堵三狼；人机三档可选执子，或本地双人。</p></div>
+          <div class="feat"><h4>狼羊棋 <span class="arr">→</span></h4><p>三狼十五羊，狼隔一空点吃羊、羊围堵三狼；人机三档、本地双人，或开房联机。</p></div>
         </div>
       </div>
     </div>
@@ -748,7 +748,7 @@ must('从黑白棋社的休闲五子棋、正式连珠，到 9 路围棋快棋�
 '从黑白棋社的休闲五子棋、正式连珠，到 9 路围棋快棋、19 路正赛；也可以去中国象棋开一间房，或者一个人刷 2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳，也可以开一桌 UNO，或者来一局三狼十五羊的狼羊棋。全部免费，不用账号。');
 must('<a href="#soon">即将推出</a>', '<a href="#soon">下一批游戏</a>');
 must('Gridfall 游戏大厅：黑白棋社、中国象棋、跳棋、军棋、2048、扫雷已上线；黑白棋社与中国象棋支持联机，其余为本地/单人对弈。卡牌类、国际象棋等为后续扩建规划，标注「规划中」者尚未开放游玩。',
-'Gridfall 游戏大厅：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋 已上线；棋社、中国象棋与 UNO 支持联机，其余为本地 / 单人。国际象棋、四子棋、卡牌为候选规划，尚未开放。');
+'Gridfall 游戏大厅：黑白棋社（五子棋 / 连珠 / 围棋）、中国象棋、跳棋、军棋、2048、扫雷、贪吃蛇、推箱子、俄罗斯方块、井字棋、跳一跳、UNO、狼羊棋 已上线；棋社、中国象棋、UNO 与狼羊棋支持联机，其余为本地 / 单人。国际象棋、四子棋、卡牌为候选规划，尚未开放。');
 
 /* 规划区样式 */
 must('  @media (max-width:900px){',
@@ -946,6 +946,7 @@ html = html.slice(0, footStart) + `<footer>
       <a href="./board-club" data-local="./games/board-club/index.html">黑白棋社</a>
       <a href="./chinese-chess" data-local="./games/chinese-chess/index.html">中国象棋</a>
       <a href="./uno" data-local="./games/uno/index.html">UNO</a>
+      <a href="./wolf-sheep" data-local="./games/wolf-sheep/index.html">狼羊棋</a>
     </nav>
     <div class="fcol">
       <h2 class="ftitle">去其他站点游玩</h2>

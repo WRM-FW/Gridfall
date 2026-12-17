@@ -5,7 +5,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const FILES = {
   'board-club': fs.readFileSync(path.join(ROOT, 'games', 'board-club', 'index.html'), 'utf8'),
   'chinese-chess': fs.readFileSync(path.join(ROOT, 'games', 'chinese-chess', 'index.html'), 'utf8'),
-  uno: fs.readFileSync(path.join(ROOT, 'games', 'uno', 'index.html'), 'utf8')
+  uno: fs.readFileSync(path.join(ROOT, 'games', 'uno', 'index.html'), 'utf8'),
+  'wolf-sheep': fs.readFileSync(path.join(ROOT, 'games', 'wolf-sheep', 'index.html'), 'utf8')
 };
 const R = [];
 const t = async (id, fn) => {
@@ -55,6 +56,8 @@ await t('identity.ui_hooks', async () => {
   if (!FILES['board-club'].includes('NET_HOST_LABEL')) return 'board labels missing';
   if (!FILES['chinese-chess'].includes('id="xIdentity"')) return 'xiangqi identity row missing';
   if (!FILES['chinese-chess'].includes('X_HOST_LABEL')) return 'xiangqi labels missing';
+  if (!FILES['wolf-sheep'].includes('id="wIdentity"')) return 'wolf-sheep identity row missing';
+  if (!FILES['wolf-sheep'].includes('W_HOST_LABEL')) return 'wolf-sheep labels missing';
   return true;
 });
 

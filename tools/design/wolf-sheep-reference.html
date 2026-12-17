@@ -30,6 +30,9 @@ header p{color:#B9D8C4;font-size:11px;margin-top:3px;letter-spacing:.04em}
 .pt.capture::after{content:"";position:absolute;inset:0;border:4px solid #E0483E;border-radius:50%;background:rgba(224,72,62,.16);animation:pulse .8s ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.02)}}
 .pt:disabled{cursor:default}
+.points.flipped{transform:rotate(180deg)}
+.points.flipped .piece{transform:rotate(180deg)}
+.points.flipped .pt.sel .piece{transform:rotate(180deg) scale(1.12)}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:560px}
 button.ctl,select{cursor:pointer;border:2px solid #000;box-shadow:3px 3px 0 #000;border-radius:10px;padding:9px 13px;font-weight:700;background:#63E63A;color:#0B1220;font-size:14px;font-family:inherit}
 button.ctl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
@@ -381,7 +384,7 @@ function loadSettings() {
   try {
     var s = JSON.parse(localStorage.getItem('gridfall-wolf-sheep') || 'null');
     if (!s) return;
-    if (s.mode === 'ai' || s.mode === 'pvp') el('mode').value = s.mode;
+    if (s.mode === 'ai' || s.mode === 'pvp' || s.mode === 'online') el('mode').value = s.mode;
     if (s.side === 'wolf' || s.side === 'sheep') el('side').value = s.side;
     if (s.diff === 'easy' || s.diff === 'normal' || s.diff === 'hard') el('diff').value = s.diff;
   } catch (e) {}
@@ -419,6 +422,9 @@ function start() {
   maybeAi();
 }
 
+function onlineBroadcast() {
+  if (mode() === 'online' && typeof WNET !== 'undefined' && WNET.role === 'host' && WNET.hasGame) wBroadcast();
+}
 function doMove(move) {
   var next = WOLF_SHEEP.applyMove(board, turn, move);
   if (!next) return false;
@@ -434,6 +440,7 @@ function doMove(move) {
     turn = nextTurn;
     finish(term.winner, term.reason);
     render();
+    onlineBroadcast();
     return true;
   }
   turn = nextTurn;
@@ -446,6 +453,7 @@ function doMove(move) {
     finish(null, '连续 160 步无人吃子');
   }
   render();
+  onlineBroadcast();
   maybeAi();
   return true;
 }
@@ -460,6 +468,9 @@ function finish(winner, reason) {
   if (winner === null) {
     title = '和棋';
     text = reason + '，本局判和。';
+  } else if (mode() === 'online' && typeof WNET !== 'undefined' && WNET.hasGame) {
+    title = winner === wMySide() ? '你赢了！' : '对方赢了';
+    text = sideName(winner) + '获胜：' + reason + '。';
   } else if (mode() === 'ai') {
     title = winner === humanSide() ? '你赢了！' : 'AI 赢了';
     text = sideName(winner) + '获胜：' + reason + '。';
@@ -485,10 +496,11 @@ function maybeAi() {
 
 function onPoint(idx) {
   if (gameOver || isAiTurn()) return;
+  if (mode() === 'online' && (typeof WNET === 'undefined' || !wMyTurn())) return;
   var piece = turn === 'wolf' ? WOLF_SHEEP.WOLF : WOLF_SHEEP.SHEEP;
   if (selected >= 0) {
     var moves = WOLF_SHEEP.legalMoves(board, turn).filter(function (m) { return m.from === selected && m.to === idx; });
-    if (moves.length) { doMove(moves[0]); return; }
+    if (moves.length) { if (mode() === 'online') wUserTryMove(moves[0]); else doMove(moves[0]); return; }
   }
   if (board[idx] === piece) {
     selected = selected === idx ? -1 : idx;
@@ -500,6 +512,7 @@ function onPoint(idx) {
 }
 
 function undo() {
+  if (mode() === 'online') return;
   if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
   if (!moveHistory.length) return;
   el('over').classList.remove('show');
@@ -531,6 +544,10 @@ function turnText() {
     return sideName(result.winner) + '获胜 · ' + result.reason;
   }
   var mark = turn === 'wolf' ? '<span class="mw">狼方</span>' : '<span class="ms">羊方</span>';
+  if (mode() === 'online') {
+    if (typeof WNET === 'undefined' || !WNET.hasGame) return '联机模式 · 创建房间或输入房间码加入';
+    return '轮到 ' + mark + '（' + (turn === wMySide() ? '你' : '对方') + '）行动';
+  }
   if (mode() === 'ai') return '轮到 ' + mark + '（' + (turn === humanSide() ? '你' : 'AI') + '）行动';
   return '轮到 ' + mark + '行动';
 }
@@ -557,14 +574,17 @@ function render() {
     var r = Math.floor(idx / 5) + 1, c = idx % 5 + 1;
     b.setAttribute('aria-label', '第' + r + '行第' + c + '列' + (v === WOLF_SHEEP.WOLF ? '，狼' : v === WOLF_SHEEP.SHEEP ? '，羊' : '，空点')
       + (captureTargets[idx] ? '，可隔空吃' : moveTargets[idx] ? '，可移动到这里' : ''));
-    b.disabled = gameOver || isAiTurn();
+    b.disabled = gameOver || isAiTurn() || (mode() === 'online' && (typeof WNET === 'undefined' || !wMyTurn()));
   }
   var sheep = WOLF_SHEEP.countSheep(board);
   el('sheepLeft').textContent = sheep;
   el('sheepEaten').textContent = 15 - sheep;
   el('roundNo').textContent = Math.floor(plyCount / 2) + 1;
   el('turn').innerHTML = turnText();
-  el('btnUndo').disabled = moveHistory.length === 0;
+  el('btnUndo').disabled = moveHistory.length === 0 || mode() === 'online';
+  pointsEl.classList.toggle('flipped',
+    (mode() === 'ai' && humanSide() === 'sheep') ||
+    (mode() === 'online' && typeof WNET !== 'undefined' && WNET.hasGame && wMySide() === 'sheep'));
   el('side').disabled = mode() !== 'ai';
   el('diff').disabled = mode() !== 'ai';
 }

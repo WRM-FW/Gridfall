@@ -29,15 +29,17 @@
   - `tools/design/xiangqi-reference.html`：中国象棋视觉与引擎参考
   - `tools/src/legacy.html`：旧单页，作为引擎提取来源
   - `tools/design/tiaoqi-reference.html`、`2048-reference.html`、`junqi-reference.html`、`saolei-reference.html`：四款小游戏参考
-  - `tools/src/markup.html`、`extra.css`、`visual.js`、`online.js`、`deeplink.js`、`xiangqi-online.js`
-  - `tools/build-page.mjs`、`tools/build-home.mjs`、`tools/build-xiangqi.mjs`、`tools/build-minigames.mjs`、`tools/build-dist.mjs`
+  - `tools/src/markup.html`、`extra.css`、`visual.js`、`online.js`、`deeplink.js`、`xiangqi-online.js`、`wolf-sheep-online.js`
+  - `tools/build-page.mjs`、`tools/build-home.mjs`、`tools/build-xiangqi.mjs`、`tools/build-minigames.mjs`、`tools/build-uno.mjs`、`tools/build-wolf-sheep.mjs`、`tools/build-dist.mjs`
 - 修改界面请改 `tools/src` 或 `tools/design` 后重新构建，不要只手改生成文件；如果确实直接修了生成文件，下一次构建会覆盖。
 - 构建：
   ```bash
   node tools/build-page.mjs      # games/board-club/index.html
   node tools/build-home.mjs      # index.html
   node tools/build-xiangqi.mjs   # games/chinese-chess/index.html
-  node tools/build-minigames.mjs # 其余 10 款游戏
+  node tools/build-minigames.mjs # 其余 9 款小游戏
+  node tools/build-uno.mjs       # games/uno/index.html
+  node tools/build-wolf-sheep.mjs # games/wolf-sheep/index.html
   node tools/build-dist.mjs      # dist/：index、404、_redirects、games、shared、assets
   ```
 - `dist/` 不入库；部署：

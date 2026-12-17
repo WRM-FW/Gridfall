@@ -26,7 +26,7 @@
 
 ### 联机对战
 
-黑白棋社、中国象棋和 UNO 支持基于房间码的实时联机（Supabase Realtime），房间状态由房主浏览器内存维护，房主关闭或刷新页面后房间结束。
+黑白棋社、中国象棋、UNO 和狼羊棋支持基于房间码的实时联机（Supabase Realtime），房间状态由房主浏览器内存维护，房主关闭或刷新页面后房间结束。
 
 - **黑白棋社**：前两位加入者分执黑白（开局前可换方），其余进入观战席；掉线后房主在线时可用同一浏览器会话重连。
 - **中国象棋**：双人对弈，房主默认执红，支持换方、认输与再来一局。
@@ -72,6 +72,7 @@ node tools/build-page.mjs
 node tools/build-xiangqi.mjs
 node tools/build-minigames.mjs
 node tools/build-uno.mjs
+node tools/build-wolf-sheep.mjs
 node tools/build-dist.mjs
 ```
 
