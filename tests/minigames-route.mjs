@@ -15,7 +15,8 @@ const games = [
   { route: '/tetris', title: '俄罗斯方块 · Gridfall', name: 'tetris' },
   { route: '/tic-tac-toe', title: '井字棋 · Gridfall', name: 'tic-tac-toe' },
   { route: '/jump', title: '跳一跳 · Gridfall', name: 'jump' },
-  { route: '/uno', title: 'UNO · Gridfall', name: 'uno' }
+  { route: '/uno', title: 'UNO · Gridfall', name: 'uno' },
+  { route: '/wolf-sheep', title: '狼羊棋 · Gridfall', name: 'wolf-sheep' }
 ];
 const b = await launch(BASE + '/', { port: 9611 });
 const R = [];
@@ -57,9 +58,9 @@ try {
   }
   await t('miniroute.home_cards', async () => {
     await b.send('Page.navigate', { url: BASE + '/' });
-    await waitFor(`document.querySelectorAll('.game-card[data-status="live"]').length === 12`, 12000);
+    await waitFor(`document.querySelectorAll('.game-card[data-status="live"]').length === 13`, 12000);
     const links = await b.evaluate(`[...document.querySelectorAll('.game-card[data-status="live"] .play-link')].map(a => a.getAttribute('href'))`);
-    const want = ['./board-club', './chinese-chess', './2048', './minesweeper', './chinese-checkers', './army-chess', './snake', './sokoban', './tetris', './tic-tac-toe', './jump', './uno'];
+    const want = ['./board-club', './chinese-chess', './2048', './minesweeper', './chinese-checkers', './army-chess', './snake', './sokoban', './tetris', './tic-tac-toe', './jump', './uno', './wolf-sheep'];
     if (JSON.stringify(links) !== JSON.stringify(want)) return 'links ' + JSON.stringify(links);
     await b.evaluate(`document.querySelector('.game-card a[href="./2048"]').click()`);
     if (!await waitFor(`document.title.includes('2048') && location.pathname === '/2048'`, 12000)) return '2048 card failed';

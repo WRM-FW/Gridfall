@@ -27,7 +27,8 @@ const PAGES = [
   { file: 'games/tetris/index.html', name: 'tetris', bodyTop: 10, bodyLeft: 10, content: 'header', hall: true },
   { file: 'games/tic-tac-toe/index.html', name: 'tic-tac-toe', bodyTop: 12, bodyLeft: 12, content: 'header', hall: true },
   { file: 'games/jump/index.html', name: 'jump', bodyTop: 0, bodyLeft: 0, content: '.hud-top', hall: false, hud: true },
-  { file: 'games/uno/index.html', name: 'uno', bodyTop: 0, bodyLeft: 0, content: '.topbar', hall: false, shell: true }
+  { file: 'games/uno/index.html', name: 'uno', bodyTop: 0, bodyLeft: 0, content: '.topbar', hall: false, shell: true },
+  { file: 'games/wolf-sheep/index.html', name: 'wolf-sheep', bodyTop: 12, bodyLeft: 12, content: 'header', hall: true }
 ];
 
 function measureExpr(sel, hall) {

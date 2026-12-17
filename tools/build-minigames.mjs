@@ -13,6 +13,7 @@ const games = [
   { ref: 'sokoban-reference.html', dir: 'sokoban', route: '../../sokoban', label: '推箱子', hall: 'fixed', style: 'background:#FFF9EA;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:4px 4px 0 #4A3220;font-weight:800;' },
   { ref: 'tetris-reference.html', dir: 'tetris', route: '../../tetris', label: '俄罗斯方块', hall: 'fixed', style: 'background:#FFF9EA;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #000;font-weight:800;' },
   { ref: 'tic-tac-toe-reference.html', dir: 'tic-tac-toe', route: '../../tic-tac-toe', label: '井字棋', hall: 'fixed', style: 'background:#63E63A;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #000;font-weight:800;' },
+  { ref: 'wolf-sheep-reference.html', dir: 'wolf-sheep', route: '../../wolf-sheep', label: '狼羊棋', hall: 'fixed', style: 'background:#63E63A;color:#0B1220;border:2px solid #000;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #000;font-weight:800;' },
   { ref: 'jump-reference.html', dir: 'jump', route: '../../jump', label: '跳一跳', hall: 'toolbar', style: '' }
 ];
 

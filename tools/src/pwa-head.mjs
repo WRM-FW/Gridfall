@@ -32,6 +32,7 @@ const PAGE_SAFE = {
   snake: BODY_SAFE_10,
   tetris: BODY_SAFE_10,
   'tic-tac-toe': BODY_SAFE_12,
+  'wolf-sheep': BODY_SAFE_12,
   sokoban: BODY_SAFE_16,
   jump: '',
   uno: ''

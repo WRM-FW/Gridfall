@@ -99,7 +99,7 @@ try {
       await b.send('Page.reload', { ignoreCache: false });
       await sleep(2500);
       const r = await b.evaluate(`({ title: document.title, cards: document.querySelectorAll('.game-card').length })`);
-      if (r.title !== 'Gridfall' || r.cards !== 12) return 'offline reload ' + JSON.stringify(r);
+      if (r.title !== 'Gridfall' || r.cards !== 13) return 'offline reload ' + JSON.stringify(r);
       return true;
     } finally {
       await b.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });

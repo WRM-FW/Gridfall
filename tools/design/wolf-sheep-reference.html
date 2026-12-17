@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>狼羊棋 · Gridfall</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#173A2A;color:#fff;min-height:100dvh;overscroll-behavior:none;display:flex;flex-direction:column;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:2px 96px 0}
+header h1{font-size:26px;letter-spacing:.06em}
+header p{color:#B9D8C4;font-size:11px;margin-top:3px;letter-spacing:.04em}
+.stats{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.card{background:#FFF9EA;color:#0B1220;border:2px solid #000;box-shadow:3px 3px 0 #000;border-radius:10px;padding:6px 14px;min-width:92px;text-align:center}
+.card small{color:#666;letter-spacing:.06em;font-size:11px}
+.card b{font-size:20px;display:block;line-height:1.15}
+.card.sheepcard b{color:#2E7D4F}.card.wolfcard b{color:#C0392B}
+.turn{margin-top:10px;font-size:16px;font-weight:700;min-height:24px;text-align:center}
+.turn .mw{color:#FFD83D}.turn .ms{color:#A8E6B8}
+.board-wrap{margin-top:10px;background:#2E7D4F;border:2px solid #000;box-shadow:5px 5px 0 #000;border-radius:16px;padding:10px}
+.board{position:relative;width:min(460px,92vw,calc(100dvh - 440px));min-width:264px;aspect-ratio:1;background:#F7E8C3;border:2px solid #000;border-radius:12px;overflow:hidden}
+.board svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.points{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);padding:9%}
+.pt{position:relative;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;min-width:0;min-height:0;touch-action:manipulation;user-select:none;border-radius:50%}
+.pt:focus-visible{outline:3px solid #1E5BF0;outline-offset:-3px}
+.pt .piece{width:82%;height:82%;display:block;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35));transition:transform .12s ease}
+.pt.sel .piece{transform:scale(1.12)}
+.pt.sel::before{content:"";position:absolute;inset:2%;border:3px solid #1E5BF0;border-radius:50%;background:rgba(30,91,240,.14)}
+.pt.last::before{content:"";position:absolute;inset:6%;border:3px dashed rgba(192,57,43,.75);border-radius:50%}
+.pt.sel.last::before{border:3px solid #1E5BF0}
+.pt.move::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#2E7D4F;border:2px solid #000;box-shadow:1px 1px 0 #000}
+.pt.capture::after{content:"";position:absolute;inset:0;border:4px solid #E0483E;border-radius:50%;background:rgba(224,72,62,.16);animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.02)}}
+.pt:disabled{cursor:default}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:560px}
+button.ctl,select{cursor:pointer;border:2px solid #000;box-shadow:3px 3px 0 #000;border-radius:10px;padding:9px 13px;font-weight:700;background:#63E63A;color:#0B1220;font-size:14px;font-family:inherit}
+button.ctl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+button.ctl:disabled{opacity:.45;cursor:default;transform:none}
+button.ctl.sec{background:#FFD83D}button.ctl.ghost{background:#fff}
+select{background:#fff}
+label.lab{font-size:12px;color:#B9D8C4}
+.tip{color:#B9D8C4;font-size:11px;text-align:center;margin-top:10px;line-height:1.6;max-width:520px}
+.overlay{position:fixed;inset:0;background:rgba(5,16,10,.74);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.overlay.show{display:flex}
+.panel{background:#FFF9EA;color:#0B1220;border:2px solid #000;box-shadow:6px 6px 0 #000;border-radius:16px;padding:24px;text-align:center;max-width:420px;width:100%;max-height:88dvh;overflow:auto}
+.panel h2{font-size:26px}
+.panel p{margin:10px 0;color:#444;line-height:1.7;font-size:14px;text-align:left}
+.panel p.center{text-align:center}
+.panel .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.diagram{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px}
+.diagram .slot{width:64px;height:64px;border:2px solid #000;border-radius:12px;background:#F7E8C3;display:flex;align-items:center;justify-content:center}
+.diagram .slot svg{width:82%;height:82%}
+.diagram .slot.empty{color:#8A6D3B;font-size:12px;font-weight:700}
+.diagram .arrow{font-size:20px;font-weight:900;color:#C0392B}
+.diagram-cap{font-size:12px;color:#666;text-align:center;margin-bottom:8px}
+@media(max-height:700px){.tip{display:none}header p{display:none}}
+@media(max-width:560px){header{padding:2px 84px 0}header h1{font-size:23px}.card{min-width:82px;padding:5px 10px}}
+</style></head><body>
+<header><h1>狼羊棋</h1><p>WOLF &amp; SHEEP · 三狼十五羊 · 隔空吃</p></header>
+<div class="stats">
+<div class="card sheepcard"><small>剩余羊</small><b id="sheepLeft">15</b></div>
+<div class="card wolfcard"><small>已吃羊</small><b id="sheepEaten">0</b></div>
+<div class="card"><small>回合</small><b id="roundNo">1</b></div>
+</div>
+<div class="turn" id="turn"></div>
+<div class="board-wrap"><div class="board" id="board">
+<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#7A5A36" stroke-width="0.7">
+<path d="M17.2 17.2H82.8M17.2 33.6H82.8M17.2 50H82.8M17.2 66.4H82.8M17.2 82.8H82.8"/>
+<path d="M17.2 17.2V82.8M33.6 17.2V82.8M50 17.2V82.8M66.4 17.2V82.8M82.8 17.2V82.8"/>
+</g>
+<g fill="#7A5A36">
+<circle cx="17.2" cy="17.2" r="1.1"/><circle cx="33.6" cy="17.2" r="1.1"/><circle cx="50" cy="17.2" r="1.1"/><circle cx="66.4" cy="17.2" r="1.1"/><circle cx="82.8" cy="17.2" r="1.1"/>
+<circle cx="17.2" cy="33.6" r="1.1"/><circle cx="33.6" cy="33.6" r="1.1"/><circle cx="50" cy="33.6" r="1.1"/><circle cx="66.4" cy="33.6" r="1.1"/><circle cx="82.8" cy="33.6" r="1.1"/>
+<circle cx="17.2" cy="50" r="1.1"/><circle cx="33.6" cy="50" r="1.1"/><circle cx="50" cy="50" r="1.1"/><circle cx="66.4" cy="50" r="1.1"/><circle cx="82.8" cy="50" r="1.1"/>
+<circle cx="17.2" cy="66.4" r="1.1"/><circle cx="33.6" cy="66.4" r="1.1"/><circle cx="50" cy="66.4" r="1.1"/><circle cx="66.4" cy="66.4" r="1.1"/><circle cx="82.8" cy="66.4" r="1.1"/>
+<circle cx="17.2" cy="82.8" r="1.1"/><circle cx="33.6" cy="82.8" r="1.1"/><circle cx="50" cy="82.8" r="1.1"/><circle cx="66.4" cy="82.8" r="1.1"/><circle cx="82.8" cy="82.8" r="1.1"/>
+</g>
+</svg>
+<div class="points" id="points"></div>
+</div></div>
+<div class="row">
+<label class="lab" for="mode">模式</label>
+<select id="mode"><option value="ai" selected>人机对战</option><option value="pvp">本地双人</option></select>
+<label class="lab" for="side">执子</label>
+<select id="side"><option value="wolf" selected>我执狼 · 先行</option><option value="sheep">我执羊 · 后行</option></select>
+<label class="lab" for="diff">难度</label>
+<select id="diff"><option value="easy">简单</option><option value="normal" selected>普通</option><option value="hard">困难</option></select>
+</div>
+<div class="row">
+<button class="ctl" id="btnRestart" type="button">重开一局</button>
+<button class="ctl sec" id="btnUndo" type="button">悔棋</button>
+<button class="ctl ghost" id="btnRules" type="button">规则说明</button>
+</div>
+<p class="tip">狼隔一空点吃羊：同行或同列「狼—空点—羊」时，狼越过空点落到羊的位置吃掉它；相邻的羊吃不掉。羊剩不足 4 只狼胜，三只狼全被围到无路可走羊胜。</p>
+<div class="overlay" id="over"><div class="panel"><h2 id="overTitle">狼方获胜</h2><p class="center" id="overText"></p><div class="btns"><button class="ctl" id="btnAgain" type="button">再来一局</button><button class="ctl ghost" id="btnView" type="button">查看棋盘</button></div></div></div>
+<div class="overlay" id="rules"><div class="panel"><h2>规则说明</h2>
+<div class="diagram"><span class="slot" id="diaWolf"></span><span class="arrow">→</span><span class="slot empty">空点</span><span class="arrow">→</span><span class="slot" id="diaSheep"></span></div>
+<div class="diagram-cap">隔空吃：狼越过中间的空点，落到羊的位置</div>
+<p>棋盘 5×5 共 25 个交叉点，3 只狼对 15 只羊。羊占上方三行，第四行全空，狼在底行中间三点，狼方先行，双方轮流移动一枚棋子。</p>
+<p>狼和羊都只能沿横线或竖线走到相邻的空点，不能斜走。狼吃羊是「隔空吃」：同一行或同一列连续三点为「狼—空点—羊」时，狼越过空点落到羊所在的点并吃掉它。相邻的羊吃不掉，中间有子也不能吃，每回合最多吃一只，不连吃，吃子不强制。羊只能移动围堵，不能吃狼。</p>
+<p>羊剩余不足 4 只，狼方获胜；轮到狼方时三只狼都没有任何走法或吃法，羊方获胜（单只狼被困不移除）。羊方无路可走则狼胜。同一局面第三次出现或连续 160 步无人吃子，判和。</p>
+<div class="btns"><button class="ctl" id="btnRulesClose" type="button">知道了</button></div></div></div>
+<script>
+/*ENGINE-START*/
+/* 狼羊棋规则引擎：纯函数，无 DOM 依赖，可在 Node 中直接测试。
+   棋盘为长度 25 的数组，0 空、1 狼、2 羊，下标 = 行 * 5 + 列。 */
+var WS_EMPTY = 0, WS_WOLF = 1, WS_SHEEP = 2;
+var WS_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+function wsInitialBoard() {
+  var b = new Array(25).fill(WS_EMPTY);
+  for (var i = 0; i < 15; i++) b[i] = WS_SHEEP;
+  b[21] = WS_WOLF; b[22] = WS_WOLF; b[23] = WS_WOLF;
+  return b;
+}
+function wsCountSheep(board) {
+  var n = 0;
+  for (var i = 0; i < 25; i++) if (board[i] === WS_SHEEP) n++;
+  return n;
+}
+/* side: 'wolf' | 'sheep'。返回 [{from, to, capture}]。 */
+function wsLegalMoves(board, side) {
+  var piece = side === 'wolf' ? WS_WOLF : WS_SHEEP;
+  var moves = [];
+  for (var idx = 0; idx < 25; idx++) {
+    if (board[idx] !== piece) continue;
+    var r = Math.floor(idx / 5), c = idx % 5;
+    for (var d = 0; d < 4; d++) {
+      var dr = WS_DIRS[d][0], dc = WS_DIRS[d][1];
+      var r1 = r + dr, c1 = c + dc;
+      if (r1 < 0 || r1 > 4 || c1 < 0 || c1 > 4) continue;
+      var mid = r1 * 5 + c1;
+      if (board[mid] === WS_EMPTY) {
+        moves.push({ from: idx, to: mid, capture: false });
+        if (side === 'wolf') {
+          var r2 = r + dr * 2, c2 = c + dc * 2;
+          if (r2 >= 0 && r2 <= 4 && c2 >= 0 && c2 <= 4) {
+            var target = r2 * 5 + c2;
+            if (board[target] === WS_SHEEP) moves.push({ from: idx, to: target, capture: true });
+          }
+        }
+      }
+    }
+  }
+  return moves;
+}
+function wsIsLegal(board, side, move) {
+  if (!move) return false;
+  var moves = wsLegalMoves(board, side);
+  for (var i = 0; i < moves.length; i++) {
+    if (moves[i].from === move.from && moves[i].to === move.to && moves[i].capture === !!move.capture) return true;
+  }
+  return false;
+}
+/* 合法则返回新棋盘，非法返回 null，不修改入参。 */
+function wsApplyMove(board, side, move) {
+  if (!wsIsLegal(board, side, move)) return null;
+  var next = board.slice();
+  next[move.to] = next[move.from];
+  next[move.from] = WS_EMPTY;
+  return next;
+}
+/* 终局判定（不含重复局面与无吃子和棋，那两项由对局状态判定）。
+   turn 为即将行动的一方。返回 null 或 {winner:'wolf'|'sheep', reason}。 */
+function wsTerminal(board, turn) {
+  if (wsCountSheep(board) < 4) return { winner: 'wolf', reason: '羊剩余不足 4 只' };
+  if (wsLegalMoves(board, turn).length === 0) {
+    return turn === 'wolf'
+      ? { winner: 'sheep', reason: '三只狼全被围住，无路可走' }
+      : { winner: 'wolf', reason: '羊方无路可走' };
+  }
+  return null;
+}
+function wsPositionKey(board, turn) {
+  return board.join('') + turn;
+}
+
+/* ---------- AI：alpha-beta 搜索 + 启发评估（狼方视角为正） ---------- */
+function wsEvaluate(board, turn) {
+  var sheep = wsCountSheep(board);
+  if (sheep < 4) return 100000;
+  var wolfMoves = wsLegalMoves(board, 'wolf');
+  if (wolfMoves.length === 0) return -100000;
+  var sheepMoves = wsLegalMoves(board, 'sheep');
+  if (sheepMoves.length === 0) return 100000;
+  var captures = 0, i, idx;
+  var wolfMoveCount = {};
+  for (i = 0; i < wolfMoves.length; i++) {
+    if (wolfMoves[i].capture) captures++;
+    wolfMoveCount[wolfMoves[i].from] = (wolfMoveCount[wolfMoves[i].from] || 0) + 1;
+  }
+  var score = (15 - sheep) * 130;
+  score += wolfMoves.length * 7;
+  score -= sheepMoves.length * 1.6;
+  score += captures * (turn === 'wolf' ? 30 : 16);
+  for (idx = 0; idx < 25; idx++) {
+    if (board[idx] === WS_WOLF) {
+      if (!wolfMoveCount[idx]) score -= 95;
+      var r = Math.floor(idx / 5), c = idx % 5;
+      score += (2 - Math.abs(r - 2)) + (2 - Math.abs(c - 2));
+    }
+  }
+  /* 羊彼此相邻结伴更难被吃，对狼不利；羊贴住狼是围堵，同样不利 */
+  for (idx = 0; idx < 25; idx++) {
+    if (board[idx] !== WS_SHEEP) continue;
+    var sr = Math.floor(idx / 5), sc = idx % 5;
+    for (var d = 0; d < 4; d++) {
+      var nr = sr + WS_DIRS[d][0], nc = sc + WS_DIRS[d][1];
+      if (nr < 0 || nr > 4 || nc < 0 || nc > 4) continue;
+      var v = board[nr * 5 + nc];
+      if (v === WS_SHEEP) score -= 1.4;
+      else if (v === WS_WOLF) score -= 3;
+    }
+  }
+  return score;
+}
+function wsOrderMoves(board, side, moves) {
+  return moves.slice().sort(function (a, b) {
+    var sa = a.capture ? 2 : 0, sb = b.capture ? 2 : 0;
+    if (side === 'sheep') {
+      /* 羊优先走贴近狼的围堵步 */
+      var near = function (m) {
+        var r = Math.floor(m.to / 5), c = m.to % 5, n = 0;
+        for (var d = 0; d < 4; d++) {
+          var nr = r + WS_DIRS[d][0], nc = c + WS_DIRS[d][1];
+          if (nr >= 0 && nr <= 4 && nc >= 0 && nc <= 4 && board[nr * 5 + nc] === WS_WOLF) n++;
+        }
+        return n;
+      };
+      sa += near(a); sb += near(b);
+    }
+    return sb - sa;
+  });
+}
+var wsNodes = 0, wsDeadline = 0;
+function wsSearch(board, turn, depth, alpha, beta, ply, tt) {
+  if ((++wsNodes & 2047) === 0 && wsDeadline && Date.now() > wsDeadline) throw new Error('ws-timeout');
+  var sheep = wsCountSheep(board);
+  if (sheep < 4) return 100000 - ply;
+  var moves = wsLegalMoves(board, turn);
+  if (moves.length === 0) return turn === 'wolf' ? -100000 + ply : 100000 - ply;
+  if (depth === 0) return wsEvaluate(board, turn);
+  var key = wsPositionKey(board, turn) + '|' + depth;
+  if (tt && tt.has(key)) return tt.get(key);
+  var next = turn === 'wolf' ? 'sheep' : 'wolf';
+  var ordered = wsOrderMoves(board, turn, moves);
+  var i, val, best;
+  if (turn === 'wolf') {
+    best = -Infinity;
+    for (i = 0; i < ordered.length; i++) {
+      val = wsSearch(wsApplyMove(board, turn, ordered[i]), next, depth - 1, alpha, beta, ply + 1, tt);
+      if (val > best) best = val;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+  } else {
+    best = Infinity;
+    for (i = 0; i < ordered.length; i++) {
+      val = wsSearch(wsApplyMove(board, turn, ordered[i]), next, depth - 1, alpha, beta, ply + 1, tt);
+      if (val < best) best = val;
+      if (best < beta) beta = best;
+      if (alpha >= beta) break;
+    }
+  }
+  if (tt && Math.abs(best) < 90000) tt.set(key, best);
+  return best;
+}
+function wsRootScores(board, side, depth, tt) {
+  var moves = wsOrderMoves(board, side, wsLegalMoves(board, side));
+  var next = side === 'wolf' ? 'sheep' : 'wolf';
+  var scored = [];
+  for (var i = 0; i < moves.length; i++) {
+    var val = wsSearch(wsApplyMove(board, side, moves[i]), next, depth - 1, -Infinity, Infinity, 1, tt);
+    scored.push({ move: moves[i], score: val });
+  }
+  scored.sort(function (a, b) { return side === 'wolf' ? b.score - a.score : a.score - b.score; });
+  return scored;
+}
+/* difficulty: 'easy' | 'normal' | 'hard'。无合法步返回 null。 */
+function wsChooseMove(board, side, difficulty, rng) {
+  rng = rng || Math.random;
+  var moves = wsLegalMoves(board, side);
+  if (moves.length === 0) return null;
+  if (moves.length === 1) return moves[0];
+  if (difficulty === 'easy') {
+    if (rng() < 0.45) return moves[Math.floor(rng() * moves.length)];
+    var easy = wsRootScores(board, side, 1, null);
+    var pool = easy.slice(0, Math.min(3, easy.length));
+    return pool[Math.floor(rng() * pool.length)].move;
+  }
+  if (difficulty === 'normal') {
+    var normal = wsRootScores(board, side, 3, new Map());
+    if (rng() < 0.12 && normal.length > 1) {
+      var top = normal.slice(0, Math.min(3, normal.length));
+      return top[Math.floor(rng() * top.length)].move;
+    }
+    return normal[0].move;
+  }
+  /* hard：迭代加深，550ms 预算内尽量搜深 */
+  var best = wsRootScores(board, side, 2, new Map())[0].move;
+  wsDeadline = Date.now() + 550;
+  try {
+    for (var depth = 3; depth <= 6; depth++) {
+      best = wsRootScores(board, side, depth, new Map())[0].move;
+      if (Date.now() > wsDeadline) break;
+    }
+  } catch (e) {
+    if (!e || e.message !== 'ws-timeout') { wsDeadline = 0; throw e; }
+  }
+  wsDeadline = 0;
+  return best;
+}
+var WOLF_SHEEP = {
+  EMPTY: WS_EMPTY, WOLF: WS_WOLF, SHEEP: WS_SHEEP,
+  initialBoard: wsInitialBoard,
+  countSheep: wsCountSheep,
+  legalMoves: wsLegalMoves,
+  isLegal: wsIsLegal,
+  applyMove: wsApplyMove,
+  terminal: wsTerminal,
+  positionKey: wsPositionKey,
+  evaluate: wsEvaluate,
+  chooseMove: wsChooseMove
+};
+if (typeof window !== 'undefined') window.WOLF_SHEEP = WOLF_SHEEP;
+/*ENGINE-END*/
+
+/* ---------- 界面 ---------- */
+var WOLF_SVG = '<svg class="piece" viewBox="0 0 100 100" aria-hidden="true">'
+  + '<polygon points="24,34 30,8 46,26" fill="#26324A" stroke="#000" stroke-width="4" stroke-linejoin="round"/>'
+  + '<polygon points="76,34 70,8 54,26" fill="#26324A" stroke="#000" stroke-width="4" stroke-linejoin="round"/>'
+  + '<polygon points="29,30 32,17 41,26" fill="#8A93A6"/>'
+  + '<polygon points="71,30 68,17 59,26" fill="#8A93A6"/>'
+  + '<circle cx="50" cy="55" r="37" fill="#26324A" stroke="#000" stroke-width="4"/>'
+  + '<ellipse cx="50" cy="70" rx="17" ry="13" fill="#C9D2E0"/>'
+  + '<ellipse cx="50" cy="63" rx="6" ry="4.5" fill="#0B1220"/>'
+  + '<path d="M50 67v6M50 73l-6 5M50 73l6 5" stroke="#0B1220" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="36" cy="48" r="5" fill="#FFD83D"/><circle cx="64" cy="48" r="5" fill="#FFD83D"/>'
+  + '<circle cx="36" cy="48" r="2.2" fill="#0B1220"/><circle cx="64" cy="48" r="2.2" fill="#0B1220"/>'
+  + '</svg>';
+var SHEEP_SVG = '<svg class="piece" viewBox="0 0 100 100" aria-hidden="true">'
+  + '<ellipse cx="20" cy="56" rx="11" ry="7" fill="#8A93A6" stroke="#000" stroke-width="3.5" transform="rotate(-24 20 56)"/>'
+  + '<ellipse cx="80" cy="56" rx="11" ry="7" fill="#8A93A6" stroke="#000" stroke-width="3.5" transform="rotate(24 80 56)"/>'
+  + '<circle cx="50" cy="54" r="37" fill="#FFFFFF" stroke="#000" stroke-width="4"/>'
+  + '<circle cx="30" cy="34" r="13" fill="#FFFFFF"/><circle cx="50" cy="27" r="14" fill="#FFFFFF"/><circle cx="70" cy="34" r="13" fill="#FFFFFF"/>'
+  + '<path d="M24 42a13 13 0 0 1 12-12M44 27a14 14 0 0 1 12 0M64 30a13 13 0 0 1 12 12" stroke="#D8DEE8" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+  + '<ellipse cx="50" cy="62" rx="16" ry="15" fill="#E8B4A0" stroke="#000" stroke-width="3"/>'
+  + '<circle cx="43" cy="58" r="3.4" fill="#0B1220"/><circle cx="57" cy="58" r="3.4" fill="#0B1220"/>'
+  + '<path d="M45 69q5 4 10 0" stroke="#0B1220" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  + '</svg>';
+
+var board, turn, selected, gameOver, result, moveHistory, posCounts, noCapturePlies, plyCount, lastMove, aiTimer = null;
+var tally = { wolf: 0, sheep: 0, draw: 0 };
+var pointsEl = document.getElementById('points');
+var pointBtns = [];
+for (var pi = 0; pi < 25; pi++) {
+  (function (idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pt';
+    b.dataset.idx = idx;
+    b.addEventListener('click', function () { onPoint(idx); });
+    pointsEl.appendChild(b);
+    pointBtns.push(b);
+  })(pi);
+}
+document.getElementById('diaWolf').innerHTML = WOLF_SVG;
+document.getElementById('diaSheep').innerHTML = SHEEP_SVG;
+
+function el(id) { return document.getElementById(id); }
+function mode() { return el('mode').value; }
+function diff() { return el('diff').value; }
+function humanSide() { return el('side').value; }
+function aiSide() { return humanSide() === 'wolf' ? 'sheep' : 'wolf'; }
+function isAiTurn() { return mode() === 'ai' && turn === aiSide() && !gameOver; }
+function sideName(side) { return side === 'wolf' ? '狼方' : '羊方'; }
+
+function saveSettings() {
+  try { localStorage.setItem('gridfall-wolf-sheep', JSON.stringify({ mode: mode(), side: humanSide(), diff: diff() })); } catch (e) {}
+}
+function loadSettings() {
+  try {
+    var s = JSON.parse(localStorage.getItem('gridfall-wolf-sheep') || 'null');
+    if (!s) return;
+    if (s.mode === 'ai' || s.mode === 'pvp') el('mode').value = s.mode;
+    if (s.side === 'wolf' || s.side === 'sheep') el('side').value = s.side;
+    if (s.diff === 'easy' || s.diff === 'normal' || s.diff === 'hard') el('diff').value = s.diff;
+  } catch (e) {}
+}
+
+function snapshot() {
+  return {
+    board: board.slice(), turn: turn, noCapturePlies: noCapturePlies,
+    plyCount: plyCount, lastMove: lastMove,
+    posCounts: new Map(posCounts)
+  };
+}
+function restore(s) {
+  board = s.board.slice(); turn = s.turn; noCapturePlies = s.noCapturePlies;
+  plyCount = s.plyCount; lastMove = s.lastMove; posCounts = new Map(s.posCounts);
+  selected = -1; gameOver = false; result = null;
+}
+
+function start() {
+  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+  board = WOLF_SHEEP.initialBoard();
+  turn = 'wolf';
+  selected = -1;
+  gameOver = false;
+  result = null;
+  moveHistory = [];
+  posCounts = new Map();
+  posCounts.set(WOLF_SHEEP.positionKey(board, turn), 1);
+  noCapturePlies = 0;
+  plyCount = 0;
+  lastMove = null;
+  el('over').classList.remove('show');
+  saveSettings();
+  render();
+  maybeAi();
+}
+
+function doMove(move) {
+  var next = WOLF_SHEEP.applyMove(board, turn, move);
+  if (!next) return false;
+  moveHistory.push(snapshot());
+  board = next;
+  lastMove = move;
+  plyCount++;
+  noCapturePlies = move.capture ? 0 : noCapturePlies + 1;
+  selected = -1;
+  var nextTurn = turn === 'wolf' ? 'sheep' : 'wolf';
+  var term = WOLF_SHEEP.terminal(board, nextTurn);
+  if (term) {
+    turn = nextTurn;
+    finish(term.winner, term.reason);
+    render();
+    return true;
+  }
+  turn = nextTurn;
+  var key = WOLF_SHEEP.positionKey(board, turn);
+  var seen = (posCounts.get(key) || 0) + 1;
+  posCounts.set(key, seen);
+  if (seen >= 3) {
+    finish(null, '同一局面第三次出现');
+  } else if (noCapturePlies >= 160) {
+    finish(null, '连续 160 步无人吃子');
+  }
+  render();
+  maybeAi();
+  return true;
+}
+
+function finish(winner, reason) {
+  gameOver = true;
+  result = { winner: winner, reason: reason };
+  if (winner === 'wolf') tally.wolf++;
+  else if (winner === 'sheep') tally.sheep++;
+  else tally.draw++;
+  var title, text;
+  if (winner === null) {
+    title = '和棋';
+    text = reason + '，本局判和。';
+  } else if (mode() === 'ai') {
+    title = winner === humanSide() ? '你赢了！' : 'AI 赢了';
+    text = sideName(winner) + '获胜：' + reason + '。';
+  } else {
+    title = sideName(winner) + '获胜';
+    text = reason + '。';
+  }
+  text += ' 累计 狼胜 ' + tally.wolf + ' · 羊胜 ' + tally.sheep + ' · 和 ' + tally.draw + '。';
+  el('overTitle').textContent = title;
+  el('overText').textContent = text;
+  setTimeout(function () { if (gameOver) el('over').classList.add('show'); }, 450);
+}
+
+function maybeAi() {
+  if (!isAiTurn()) return;
+  aiTimer = setTimeout(function () {
+    aiTimer = null;
+    if (!isAiTurn()) return;
+    var move = WOLF_SHEEP.chooseMove(board, turn, diff());
+    if (move) doMove(move);
+  }, 420);
+}
+
+function onPoint(idx) {
+  if (gameOver || isAiTurn()) return;
+  var piece = turn === 'wolf' ? WOLF_SHEEP.WOLF : WOLF_SHEEP.SHEEP;
+  if (selected >= 0) {
+    var moves = WOLF_SHEEP.legalMoves(board, turn).filter(function (m) { return m.from === selected && m.to === idx; });
+    if (moves.length) { doMove(moves[0]); return; }
+  }
+  if (board[idx] === piece) {
+    selected = selected === idx ? -1 : idx;
+    render();
+  } else if (selected >= 0) {
+    selected = -1;
+    render();
+  }
+}
+
+function undo() {
+  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+  if (!moveHistory.length) return;
+  el('over').classList.remove('show');
+  if (gameOver && result) {
+    if (result.winner === 'wolf') tally.wolf--;
+    else if (result.winner === 'sheep') tally.sheep--;
+    else tally.draw--;
+  }
+  if (mode() === 'pvp') {
+    restore(moveHistory.pop());
+  } else {
+    /* 退回到玩家上一次行动之前：至少退一手，直到轮到玩家 */
+    var s = null;
+    while (moveHistory.length) {
+      s = moveHistory.pop();
+      if (s.turn === humanSide()) break;
+      s = null;
+    }
+    if (!s) { start(); return; }
+    restore(s);
+  }
+  render();
+  maybeAi();
+}
+
+function turnText() {
+  if (gameOver && result) {
+    if (result.winner === null) return '本局和棋 · ' + result.reason;
+    return sideName(result.winner) + '获胜 · ' + result.reason;
+  }
+  var mark = turn === 'wolf' ? '<span class="mw">狼方</span>' : '<span class="ms">羊方</span>';
+  if (mode() === 'ai') return '轮到 ' + mark + '（' + (turn === humanSide() ? '你' : 'AI') + '）行动';
+  return '轮到 ' + mark + '行动';
+}
+
+function render() {
+  var legal = (!gameOver && selected >= 0)
+    ? WOLF_SHEEP.legalMoves(board, turn).filter(function (m) { return m.from === selected; })
+    : [];
+  var moveTargets = {}, captureTargets = {};
+  legal.forEach(function (m) {
+    if (m.capture) captureTargets[m.to] = true;
+    else moveTargets[m.to] = true;
+  });
+  for (var idx = 0; idx < 25; idx++) {
+    var b = pointBtns[idx];
+    var v = board[idx];
+    b.className = 'pt'
+      + (idx === selected ? ' sel' : '')
+      + (lastMove && (idx === lastMove.from || idx === lastMove.to) ? ' last' : '')
+      + (moveTargets[idx] ? ' move' : '')
+      + (captureTargets[idx] ? ' capture' : '');
+    b.dataset.piece = v === WOLF_SHEEP.WOLF ? 'wolf' : v === WOLF_SHEEP.SHEEP ? 'sheep' : '';
+    b.innerHTML = v === WOLF_SHEEP.WOLF ? WOLF_SVG : v === WOLF_SHEEP.SHEEP ? SHEEP_SVG : '';
+    var r = Math.floor(idx / 5) + 1, c = idx % 5 + 1;
+    b.setAttribute('aria-label', '第' + r + '行第' + c + '列' + (v === WOLF_SHEEP.WOLF ? '，狼' : v === WOLF_SHEEP.SHEEP ? '，羊' : '，空点')
+      + (captureTargets[idx] ? '，可隔空吃' : moveTargets[idx] ? '，可移动到这里' : ''));
+    b.disabled = gameOver || isAiTurn();
+  }
+  var sheep = WOLF_SHEEP.countSheep(board);
+  el('sheepLeft').textContent = sheep;
+  el('sheepEaten').textContent = 15 - sheep;
+  el('roundNo').textContent = Math.floor(plyCount / 2) + 1;
+  el('turn').innerHTML = turnText();
+  el('btnUndo').disabled = moveHistory.length === 0;
+  el('side').disabled = mode() !== 'ai';
+  el('diff').disabled = mode() !== 'ai';
+}
+
+el('btnRestart').addEventListener('click', start);
+el('btnAgain').addEventListener('click', start);
+el('btnUndo').addEventListener('click', undo);
+el('btnView').addEventListener('click', function () { el('over').classList.remove('show'); });
+el('btnRules').addEventListener('click', function () { el('rules').classList.add('show'); });
+el('btnRulesClose').addEventListener('click', function () { el('rules').classList.remove('show'); });
+el('rules').addEventListener('click', function (e) { if (e.target === el('rules')) el('rules').classList.remove('show'); });
+['mode', 'side', 'diff'].forEach(function (id) { el(id).addEventListener('change', start); });
+loadSettings();
+start();
+</script></body></html>

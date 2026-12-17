@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const GAMES = ['2048', 'army-chess', 'board-club', 'chinese-checkers', 'chinese-chess', 'jump', 'minesweeper', 'snake', 'sokoban', 'tetris', 'tic-tac-toe', 'uno'];
+const GAMES = ['2048', 'army-chess', 'board-club', 'chinese-checkers', 'chinese-chess', 'jump', 'minesweeper', 'snake', 'sokoban', 'tetris', 'tic-tac-toe', 'uno', 'wolf-sheep'];
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
 const pages = { index, '404': fs.readFileSync(path.join(ROOT, '404.html'), 'utf8') };

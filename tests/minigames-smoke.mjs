@@ -87,6 +87,10 @@ try {
   console.log('jump', JSON.stringify(await b.evaluate(`({ title:document.title, pill:!!document.querySelector('a[title="返回 Gridfall 首页"]'), canvas:document.querySelectorAll('canvas').length, three:typeof THREE !== 'undefined' })`)));
   await b.screenshot(path.join(SHOTS, 'jump-page.png'));
 
+  await goto(page('games/wolf-sheep/index.html'));
+  console.log('wolf-sheep', JSON.stringify(await b.evaluate(`({ title:document.title, pill:!!document.querySelector('a[title="返回 Gridfall 首页"]'), wolves:document.querySelectorAll('.pt[data-piece="wolf"]').length, sheep:document.querySelectorAll('.pt[data-piece="sheep"]').length, mode:document.getElementById('mode').value })`)));
+  await b.screenshot(path.join(SHOTS, 'wolf-sheep-page.png'));
+
   await goto(page('games/uno/index.html'));
   console.log('uno', JSON.stringify(await b.evaluate(`({ title:document.title, pill:!!document.querySelector('a[title="返回 Gridfall 首页"]'), online:!!document.getElementById('btn-online'), modal:!!document.getElementById('online-modal'), players:UNO_API.state.players.length })`)));
   await b.screenshot(path.join(SHOTS, 'uno-page.png'));

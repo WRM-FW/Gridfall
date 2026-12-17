@@ -39,7 +39,7 @@ function serve(req, res) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { res.writeHead(400); res.end('bad'); return; }
   if (pathname === '/') pathname = '/index.html';
-  const clean = pathname.match(/^\/(board-club|chinese-chess|chinese-checkers|2048|army-chess|minesweeper|snake|sokoban|tetris|tic-tac-toe|jump|uno)$/);
+  const clean = pathname.match(/^\/(board-club|chinese-chess|chinese-checkers|2048|army-chess|minesweeper|snake|sokoban|tetris|tic-tac-toe|jump|uno|wolf-sheep)$/);
   if (clean) pathname = '/games/' + clean[1] + '/index.html';
   if (pathname.endsWith('/')) pathname += 'index.html';
   const file = path.resolve(ROOT, '.' + pathname);
@@ -155,7 +155,7 @@ try {
       await b.send('Page.reload', { ignoreCache: false });
       await sleep(1800);
       const r = await b.evaluate(`({ title: document.title, cards: document.querySelectorAll('.game-card').length })`);
-      if (r.title !== 'Gridfall' || r.cards !== 12) return 'offline reload ' + JSON.stringify(r);
+      if (r.title !== 'Gridfall' || r.cards !== 13) return 'offline reload ' + JSON.stringify(r);
       return true;
     } finally {
       await b.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });

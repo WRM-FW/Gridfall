@@ -37,7 +37,7 @@
   node tools/build-page.mjs      # games/board-club/index.html
   node tools/build-home.mjs      # index.html
   node tools/build-xiangqi.mjs   # games/chinese-chess/index.html
-  node tools/build-minigames.mjs # 其余 7 款游戏
+  node tools/build-minigames.mjs # 其余 10 款游戏
   node tools/build-dist.mjs      # dist/：index、404、_redirects、games、shared、assets
   ```
 - `dist/` 不入库；部署：
@@ -100,6 +100,7 @@
 | 贪吃蛇 | `/snake` |
 | 推箱子 | `/sokoban` |
 | 俄罗斯方块 | `/tetris` |
+| 狼羊棋 | `/wolf-sheep` |
 
 - 旧 URL（`/HBQS`、`/ZGXQ`、`/TQ`、`/JQ`、`/SL`、`/TCS`、`/TXZ`、`/ELSFK` 与旧 `.html` 文件）保留兼容：Cloudflare 301，GitHub Pages 由 `404.html` 跳转。
 - 新增入口步骤：新建 `games/<slug>/index.html` → `_redirects` 200 + 301 → `404.html` 映射 → 首页卡片指向新路径 → 更新路由测试。
